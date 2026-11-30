@@ -1,0 +1,32 @@
+{
+  "name": "baby-island-quest",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "NODE_ENV=test node --test quiz.test.js ambient-sfx.test.js voice-samples-v2.test.js generate-word-audio-v2.test.js native-shell.test.js auth/apiClient.local-mock.test.cjs backend/src/*.test.js apps/backend/test/*.test.js apps/frontend/tests/api-client.test.cjs",
+    "start": "cd backend && npm start",
+    "e2e": "node tools/e2e-auth-flow.mjs",
+    "e2e:math": "node tools/e2e-math-ai-smoke.mjs",
+    "testflight:preflight": "bash tools/testflight-preflight.sh",
+    "testflight:verify-handoff": "bash tools/verify-testflight-handoff.sh",
+    "audit:readiness": "node tools/audit-readiness.mjs",
+    "audit:release": "node tools/audit-readiness.mjs --strict",
+    "probe:asset-packs": "node tools/probe-asset-pack-urls.mjs",
+    "generate:contracts": "node tools/contracts/generate.mjs",
+    "generate:question-audio": "node backend/src/generate-question-audio-v2.js",
+    "generate:math-question-audio": "node backend/src/generate-math-question-audio.js",
+    "generate:math-story-theme-audio": "node backend/src/generate-math-story-theme-audio.js",
+    "import:math-story-videos": "node backend/src/import-math-story-videos.js",
+    "validate:contracts": "node tools/contracts/validate.mjs",
+    "frontend:dev:mock": "cd apps/frontend && npm run dev:mock",
+    "frontend:dev:real": "cd apps/frontend && npm run dev:real",
+    "frontend:mock:server": "cd apps/frontend && npm run mock:server",
+    "frontend:build": "cd apps/frontend && npm run build",
+    "frontend:test": "cd apps/frontend && npm run test",
+    "frontend:test:mock": "cd apps/frontend && npm run test:mock",
+    "frontend:smoke": "cd apps/frontend && npm run test:smoke"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}

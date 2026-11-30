@@ -1,0 +1,2067 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>魔法立体书海岛 · Papercraft 3D 立体绘本</title>
+  <link rel="icon" href="../../assets/icons/app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./papercraft-vendor/three.module.js",
+        "papercraft/": "./papercraft-vendor/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./papercraft-ui.css?v=20261130-math2">
+</head>
+<body data-mood="day">
+
+  <canvas id="pc-canvas" aria-label="Papercraft 3D 立体书海岛地图"></canvas>
+  <div class="storybook-frame" aria-hidden="true"></div>
+  <div id="plaque-layer" aria-label="海岛单词标签"></div>
+
+  <!-- Top Storybook HUD + Hanging Bookmark Ribbon (Unified Non-Overlapping Layout) -->
+  <header class="top-hud">
+    <button id="btn-world-shelf" class="world-pill paper-pill paper-pill-btn" type="button" title="翻开绘本书架" aria-label="翻开绘本书架">
+      <span class="world-badge-icon" aria-hidden="true">
+        <svg class="sb-icon" width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="5" width="5" height="14.5" rx="1.4" fill="#f6c959" stroke="#472c16" stroke-width="1.9"/>
+          <rect x="9.5" y="3.5" width="5.2" height="16" rx="1.4" fill="#e87a58" stroke="#472c16" stroke-width="1.9"/>
+          <rect x="15.5" y="6" width="5" height="13.5" rx="1.4" fill="#faf1dc" stroke="#472c16" stroke-width="1.9"/>
+          <path d="M5 9h2M11 8h2.2M17 10h2" stroke="#472c16" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </button>
+
+    <nav id="edition-bar" aria-label="立体绘本目录">
+      <button id="ed-toggle-btn" class="ed-toggle" type="button" title="目录" aria-label="展开菜单">
+        <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4 5.5c2.6-1 5.5-.6 8 1.3 2.5-1.9 5.4-2.3 8-1.3v13c-2.6-1-5.5-.6-8 1.2-2.5-1.8-5.4-2.2-8-1.2v-13z" fill="#faf1dc" stroke="#fce8ba" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 6.8v12.9" stroke="#472c16" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="sb-icon" width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M6 9l6 6 6-6" stroke="#fce8ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="ed-list">
+        <button class="ed-pill is-active" data-view="map" type="button" title="立体海岛" aria-label="立体海岛">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5V6.5z" fill="#9ee2d8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 4v13.5M15 6.5V20" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="15" cy="11" r="2.2" fill="#e87a58" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </button>
+
+        <button class="ed-pill" data-view="bookshelf" type="button" title="绘本书架" aria-label="绘本书架">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="5" height="16" rx="1.5" fill="#48c4b7" stroke="currentColor" stroke-width="1.9"/>
+            <rect x="9.5" y="5.5" width="5" height="14.5" rx="1.5" fill="#e87a58" stroke="currentColor" stroke-width="1.9"/>
+            <rect x="15" y="3.5" width="5" height="16.5" rx="1.5" fill="#f6c959" stroke="currentColor" stroke-width="1.9"/>
+          </svg>
+        </button>
+
+        <button class="ed-pill" data-view="quiz" type="button" title="单词卡片" aria-label="单词卡片">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="5.5" width="11.5" height="14.5" rx="2.5" fill="#faf1dc" stroke="currentColor" stroke-width="1.9"/>
+            <rect x="8.5" y="3.5" width="11.5" height="14.5" rx="2.5" fill="#fffaf0" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M14.2 7.5l1 2.1 2.2.3-1.6 1.5.4 2.1-2-1.1-2 1.1.4-2.1-1.6-1.5 2.2-.3 1-2.1z" fill="#f6c959" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="ed-pill" data-view="passport" type="button" title="探险手账" aria-label="探险手账">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="#faf1dc" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M8.5 3.5v17M11.5 9h5M11.5 13h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="15" cy="16.5" r="2" fill="#e87a58"/>
+          </svg>
+        </button>
+
+        <a class="ed-pill" href="./plan-a-redesign-preview.html" title="粘土立体版" aria-label="粘土立体版">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4l7 4v8l-7 4-7-4V8l7-4z" fill="#f6c959" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12 12v8M12 12l7-4M12 12L5 8" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <div class="hud-right">
+      <div class="mood-group paper-pill" role="group" aria-label="绘本天色切换">
+        <button class="mood-btn is-active" data-mood="day" type="button" title="晴朗清晨" aria-label="晴朗清晨">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="5" fill="#f6c959" stroke="#472c16" stroke-width="2"/>
+            <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7" stroke="#472c16" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="mood-btn" data-mood="golden" type="button" title="温暖黄昏" aria-label="温暖黄昏">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 15a6.5 6.5 0 0113 0" fill="#e87a58" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2.8 16.2h18.4M5.5 19.6h13M12 4.2v2.2M5.2 7.8l1.6 1.6M18.8 7.8l-1.6 1.6" stroke="#472c16" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="mood-btn" data-mood="night" type="button" title="温柔月夜" aria-label="温柔月夜">
+          <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M18.8 14.8A7.4 7.4 0 019.2 5.2a7.4 7.4 0 109.6 9.6z" fill="#f6c959" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M17.5 5.2l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2.7-1.5z" fill="#f6c959" stroke="#472c16" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <button id="btn-mute" class="icon-circle-btn paper-pill paper-pill-btn" type="button" title="声音开关" aria-label="声音开关">
+        <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" fill="#f6c959"/>
+          <path class="sound-wave-on" d="M15.5 8.2a5.2 5.2 0 010 7.6M18.6 5.6a8.8 8.8 0 010 12.8"/>
+          <path class="sound-wave-off" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+
+      <button id="btn-passport" class="star-pill paper-pill paper-pill-btn" type="button" title="打开小海狸探险手账" aria-label="星星手账">
+        <svg class="sb-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.8l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8z" fill="#f6c959" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span id="star-count">12</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bottom Cardstock Navigation Dock + Sculptural Play/Lock Medallion -->
+  <footer class="bottom-bar">
+    <button id="btn-fold" class="paper-btn btn-gold fold-btn" type="button" title="收起 / 展开立体书" aria-label="收起立体书">
+      <svg class="sb-icon fold-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M3.5 7.5c2.7-1 5.8-.5 8.5 1.4 2.7-1.9 5.8-2.4 8.5-1.4v10.5c-2.7-1-5.8-.5-8.5 1.2-2.7-1.7-5.8-2.2-8.5-1.2V7.5z" fill="#fffaf0" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 8.9v10.3" stroke="#472c16" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M9.5 3.6L12 6.2l2.5-2.6" stroke="#c65031" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="sb-icon fold-icon-closed" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <rect x="4.5" y="7" width="15" height="12.5" rx="2.5" fill="#fffaf0" stroke="#472c16" stroke-width="2"/>
+        <path d="M8 7v12.5M12 12.2l2.5-2.5 2.5 2.5M14.5 9.7v5.2" stroke="#166059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 4.8L12 2.4l2.5 2.4" stroke="#c65031" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <div id="jump-rail" class="jump-rail paper-pill" role="group" aria-label="小岛关卡"></div>
+
+    <button id="btn-hero-play" class="paper-btn hero-play-medallion" type="button" title="进入关卡" aria-label="进入关卡">
+      <svg class="sb-icon hero-play-icon" width="46" height="46" viewBox="0 0 36 36" fill="none">
+        <path d="M9.5 6.8c0-2 2.2-3.2 3.9-2.1l16.4 10.1c1.6 1 1.6 3.4 0 4.4L13.4 29.3c-1.7 1-3.9-.2-3.9-2.1V6.8z" fill="#fffaf0" stroke="#472c16" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M29.4 5.8l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z" fill="#f6c959" stroke="#472c16" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <svg class="sb-icon hero-lock-icon" width="44" height="44" viewBox="0 0 36 36" fill="none">
+        <path d="M12.5 16V12a5.5 5.5 0 0111 0v4" stroke="#472c16" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="8" y="15.5" width="20" height="15" rx="4.5" fill="#f6c959" stroke="#472c16" stroke-width="2.2"/>
+        <circle cx="18" cy="21.5" r="2.2" fill="#472c16"/>
+        <path d="M18 22.8v3.6" stroke="#472c16" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+      <span class="hero-done-seal" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M5.5 12.5l4.4 4.4L18.8 8" stroke="#472c16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+  </footer>
+
+  <!-- Storybook Lock Hint Pill (Visible When Viewing Locked Island) -->
+  <div id="lock-hint-pill" class="lock-hint-pill" role="status" aria-live="polite" aria-hidden="true">
+    <span class="lock-hint-badge" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M8 10.5V8a4 4 0 018 0v2.5" stroke="#472c16" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="5" y="10.5" width="14" height="10.5" rx="3" fill="#f6c959" stroke="#472c16" stroke-width="1.9"/>
+        <circle cx="12" cy="15.2" r="1.4" fill="#472c16"/>
+      </svg>
+    </span>
+    <span id="lock-hint-text" class="lock-hint-text">先完成第 1 关</span>
+    <button id="btn-lock-return" class="paper-btn btn-coral lock-return-btn" type="button" title="回到已解锁关卡" aria-label="回到已解锁关卡"></button>
+  </div>
+
+  <!-- ================= Overlay 1: Hardcover Storybook Bookshelf ================= -->
+  <div id="sheet-bookshelf" class="paper-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookshelf-title">
+    <section class="paper-sheet">
+      <span class="washi-tape washi-tape-tl" aria-hidden="true"></span>
+      <span class="washi-tape washi-tape-tr" aria-hidden="true"></span>
+      <header class="sheet-head">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge" aria-hidden="true">
+            <svg class="sb-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="4" width="5" height="16" rx="1.4" fill="#48c4b7" stroke="#472c16" stroke-width="1.9"/>
+              <rect x="9.5" y="5.5" width="5" height="14.5" rx="1.4" fill="#e87a58" stroke="#472c16" stroke-width="1.9"/>
+              <rect x="15.5" y="3.5" width="5" height="16.5" rx="1.4" fill="#fffaf0" stroke="#472c16" stroke-width="1.9"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="bookshelf-title" class="sheet-title">探险绘本书架</h2>
+            <p class="sheet-sub">翻开一本手工立体绘本，跟着小海狸去探索不同的风景</p>
+          </div>
+        </div>
+        <button class="paper-btn btn-cream sheet-close" data-close-sheet type="button" aria-label="关闭书架">
+          <svg class="sb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="#472c16" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="shelf-stage">
+        <button class="story-book story-book-ocean" data-book="ocean" type="button">
+          <div class="book-cover-frame">
+            <img src="../../assets/redesign-v2/island-01.webp" alt="魔法海岛绘本封面">
+            <span id="book-tag-ocean" class="book-tag book-tag-live">正在读</span>
+            <img id="book-mascot-ocean" class="book-mini-mascot" src="./assets/mascot-ocean-wave.webp" alt="海岛航海小海狸">
+          </div>
+          <h3 class="book-name">第一册 · 魔法海岛</h3>
+          <p class="book-desc">亲切称呼、可爱小动物与水果启蒙 5 座岛</p>
+          <div class="book-meta-bar">
+            <span id="book-progress-ocean">进度 0 / 5 关</span>
+            <span id="book-action-ocean" style="color:#248f85;">翻开这一册</span>
+          </div>
+        </button>
+
+        <button class="story-book story-book-desert" data-book="desert" type="button">
+          <div class="book-cover-frame">
+            <img src="../../assets/redesign-v2/world-cover-desert.webp" alt="金色沙丘绘本封面">
+            <span id="book-tag-desert" class="book-tag book-tag-live">已出版</span>
+            <img id="book-mascot-desert" class="book-mini-mascot" src="./assets/mascot-desert-wave.webp" alt="沙漠探险小海狸" hidden>
+          </div>
+          <h3 class="book-name">第二册 · 金色奇幻沙漠</h3>
+          <p class="book-desc">金字塔、绿洲帐篷与日常问候骆驼沙丘之旅</p>
+          <div class="book-meta-bar">
+            <span id="book-progress-desert">进度 0 / 5 关</span>
+            <span id="book-action-desert" style="color:#b86b24;">翻开这一册</span>
+          </div>
+        </button>
+
+        <button class="story-book story-book-math" data-book="math" type="button">
+          <div class="book-cover-frame">
+            <img src="../../assets/math-map/covers/math-desk-cover-v1.webp" alt="数学星星城堡绘本封面">
+            <span id="book-tag-math" class="book-tag book-tag-live">可试玩</span>
+            <img id="book-mascot-math" class="book-mini-mascot" src="./assets/mascot-math-wave.webp" alt="数学小小建筑师" hidden>
+          </div>
+          <h3 class="book-name">第三册 · 星星数字城堡</h3>
+          <p class="book-desc">积木小火车、苹果点数与天平比多少 5 个奇妙站台</p>
+          <div class="book-meta-bar">
+            <span id="book-progress-math">进度 0 / 5 关</span>
+            <span id="book-action-math" style="color:#6d54a8;">翻开这一册</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="shelf-plank" aria-hidden="true"></div>
+      <div class="shelf-toast">
+        <span id="shelf-toast-text" class="shelf-toast-pill">小海狸已经站上立体海岛页，点左侧绘本封面就能回到小船边。</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= Overlay 2: Clean Full-Screen Picture-Book Level Detail ================= -->
+  <div id="sheet-quiz" class="paper-sheet-backdrop level-page-backdrop" role="dialog" aria-modal="true" aria-labelledby="level-chapter-word">
+    <article id="level-book-spread" class="level-book-spread" data-level-stage="quiz">
+      <header class="level-topbar">
+        <button id="btn-level-back" class="paper-btn btn-cream level-back-btn" data-close-sheet type="button" title="返回海岛地图" aria-label="返回海岛地图">
+          <svg class="sb-icon" width="30" height="30" viewBox="0 0 28 28" fill="none">
+            <path d="M17.5 6.5L10 14l7.5 7.5" stroke="#472c16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="level-chapter-pill">
+          <span id="level-chapter-emblem" class="level-chapter-emblem" aria-hidden="true"></span>
+          <span id="level-chapter-num" class="level-chapter-num">01</span>
+          <span id="level-chapter-word" class="level-chapter-word">Mom</span>
+        </div>
+
+        <span class="level-topbar-spacer" aria-hidden="true"></span>
+      </header>
+
+      <!-- Stage 1: Clean Storybook Puppet Theater Video -->
+      <section id="stage-video" class="level-stage storybook-video-stage" data-stage-video aria-label="绘本动画故事" hidden>
+        <div class="storybook-video-card">
+          <div class="storybook-video-frame">
+            <video id="level-video" data-video playsinline preload="metadata"></video>
+            <button id="btn-video-play" class="storybook-play-overlay" type="button" title="播放故事视频" aria-label="播放故事视频">
+              <span class="storybook-play-circle" aria-hidden="true">
+                <svg class="sb-icon" width="46" height="46" viewBox="0 0 24 24" fill="none">
+                  <path d="M7.5 4.8l12 7.2-12 7.2V4.8z" fill="#fffdf8" stroke="#472c16" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="storybook-video-controls">
+            <div class="storybook-video-progress" aria-hidden="true">
+              <i id="level-video-progress"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 2: Clean Single-Threaded 2-Choice Quiz Spread -->
+      <section id="stage-quiz" class="level-stage level-quiz-layout" data-stage-quiz aria-label="单词二选一闯关">
+        <div class="level-question-page">
+          <img id="quiz-mascot-img" class="level-beaver-coach" src="./assets/mascot-ocean-wave.webp" alt="小海狸老师">
+          <p id="level-question-caption" class="level-question-caption">哪一个是「妈妈」？</p>
+
+          <div class="level-question-actions">
+            <button id="btn-rewatch" class="paper-btn btn-cream level-rewatch-btn" type="button" title="再看一遍视频" aria-label="再看一遍视频">
+              <svg class="sb-icon" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" stroke="#472c16" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M4 4.2v4.6h4.6" stroke="#472c16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.4 9.2l4.8 2.8-4.8 2.8V9.2z" fill="#e87a58" stroke="#472c16" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button id="btn-listen-question" class="paper-btn btn-mint level-listen-btn" type="button" title="再听一遍题目" aria-label="再听一遍题目">
+              <svg class="sb-icon" width="42" height="42" viewBox="0 0 24 24" fill="none">
+                <path d="M10.5 5L5.2 9.2H2v5.6h3.2L10.5 19V5z" fill="#fffaf0" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M14.8 8.4a5 5 0 010 7.2M17.8 5.6a8.8 8.8 0 010 12.8" stroke="#472c16" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-options-page">
+          <div id="quiz-grid" class="level-options" data-options></div>
+        </div>
+
+        <footer class="level-quiz-footer">
+          <button id="btn-submit-answer" class="paper-btn btn-leaf level-submit-btn" type="button" title="确认选择" aria-label="确认选择" hidden>
+            <svg class="sb-icon" width="44" height="44" viewBox="0 0 28 28" fill="none">
+              <path d="M5.5 14.5l5.8 5.8L22.5 8.2" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div id="level-feedback" class="level-feedback-banner" role="status" aria-live="polite" hidden></div>
+
+          <button id="btn-level-next" class="paper-btn btn-gold level-next-btn" type="button" title="下一关" aria-label="下一关" hidden>
+            <svg class="sb-icon" width="36" height="28" viewBox="0 0 36 26" fill="none">
+              <path d="M6 13h19" stroke="#472c16" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M18 6l9 7-9 7" stroke="#472c16" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </footer>
+      </section>
+    </article>
+  </div>
+
+  <!-- Light Airy Picture-Book Ribbon Celebration -->
+  <div id="level-celebration" class="level-celebration" hidden aria-hidden="true">
+    <canvas id="celebration-canvas" class="celebration-canvas"></canvas>
+  </div>
+
+  <!-- ================= Overlay 3: Stitched Field Journal Passport ================= -->
+  <div id="sheet-passport" class="paper-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="passport-title">
+    <section class="paper-sheet">
+      <span class="washi-tape washi-tape-tl" aria-hidden="true"></span>
+      <span class="washi-tape washi-tape-tr" aria-hidden="true"></span>
+      <header class="sheet-head">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge" aria-hidden="true">
+            <svg class="sb-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4.5" y="3.5" width="15" height="17" rx="2.5" fill="#fffaf0" stroke="#472c16" stroke-width="2"/>
+              <path d="M8.5 3.5v17M11.5 9h5M11.5 13h4" stroke="#472c16" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="passport-title" class="sheet-title">小海狸探险手账</h2>
+            <p class="sheet-sub">学会的每个单词都印成小小邮票贴纸，轻点可以重新听读音</p>
+          </div>
+        </div>
+        <button class="paper-btn btn-cream sheet-close" data-close-sheet type="button" aria-label="合上手账本">
+          <svg class="sb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="#472c16" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="passport-spread">
+        <div class="passport-id-page">
+          <div class="passport-avatar-frame">
+            <img id="passport-avatar-img" src="./assets/mascot-ocean-wave.webp" alt="小海狸探险证头像">
+          </div>
+          <h3 class="passport-explorer-name">探险小海狸</h3>
+          <span id="passport-level-badge" class="passport-level">Lv.2 海岛小小航海家</span>
+          <div class="passport-stats">
+            <div class="stat-box">
+              <span id="passport-stars" class="stat-val">12</span>
+              <span class="stat-lbl">收集星星</span>
+            </div>
+            <div class="stat-box">
+              <span id="passport-stickers" class="stat-val">4 张</span>
+              <span class="stat-lbl">单词邮票</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="passport-stamps-page">
+          <div class="stamps-head">
+            <span>第一册 · 魔法海岛贴纸页</span>
+            <span>点击邮票听发音</span>
+          </div>
+          <div class="stamps-grid">
+            <button class="stamp-slot" data-word-audio="../../assets/audio/words/mom.mp3" type="button">
+              <img src="../../assets/redesign-v2/card-mom.webp" alt="Mom 妈妈贴纸">
+              <span class="stamp-word">Mom</span>
+              <span class="stamp-sub">妈妈 · 已点亮</span>
+            </button>
+            <button class="stamp-slot" data-word-audio="../../assets/audio/words/dad.mp3" type="button">
+              <img src="../../assets/redesign-v2/card-dad.webp" alt="Dad 爸爸贴纸">
+              <span class="stamp-word">Dad</span>
+              <span class="stamp-sub">爸爸 · 已点亮</span>
+            </button>
+            <button class="stamp-slot" data-word-audio="../../assets/audio/words/apple.mp3" type="button">
+              <img src="../../assets/redesign-v2/card-apple.webp" alt="Apple 苹果贴纸">
+              <span class="stamp-word">Apple</span>
+              <span class="stamp-sub">苹果 · 已点亮</span>
+            </button>
+            <button class="stamp-slot" data-word-audio="../../assets/audio/words/dog.mp3" type="button">
+              <img src="../../assets/redesign-v2/card-dog.webp" alt="Dog 小狗贴纸">
+              <span class="stamp-word">Dog</span>
+              <span class="stamp-sub">小狗 · 已点亮</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { ISLANDS, createPapercraftMap } from './papercraft-island-scene.js?v=20261130-math2';
+    import { DESERT_STOPS, createPapercraftDesertMap } from './papercraft-desert-scene.js?v=20261130-math2';
+    import { MATH_STOPS, createPapercraftMathMap } from './papercraft-math-scene.js?v=20261130-math2';
+    import { PaperSound } from 'papercraft/lib/paper-sound.js';
+
+    let canvas = document.getElementById('pc-canvas');
+    const plaqueLayer = document.getElementById('plaque-layer');
+    const jumpRail = document.getElementById('jump-rail');
+    const uiSfx = new PaperSound({ volume: 0.55, spacing: 0.14, maxVoices: 6 });
+
+    // ================= World Ambient Audio & Speech Ducking =================
+    const MAP_BGM_VOLUME = 0.20;
+    const MAP_BGM_DUCK_VOLUME = 0.06;
+    const SEAGULL_CALL_SRC = '../../assets/audio/sfx/random-ambient.mp3';
+    const SEAGULL_CALL_VOLUME = 0.28;
+    const SEAGULL_CALL_COOLDOWN_MS = 8500;
+    const RARE_SPLASH_SRC = '../../assets/audio/sfx/random-ambient-rare.mp3';
+    const RARE_SPLASH_VOLUME = 0.16;
+    const RARE_SPLASH_MIN_DELAY_MS = 25000;
+    const RARE_SPLASH_MAX_DELAY_MS = 55000;
+
+    let activeAudio = null;
+    let isMuted = false;
+    let currentMood = document.body.dataset.mood || 'day';
+    let starCount = 0;
+    let activeView = 'map';
+    let clipToken = 0;
+    let isSpeechPlaying = false;
+    let isVideoPlaying = false;
+    let audioUnlocked = false;
+    let lastSeagullCallAt = 0;
+    let lastDesertDoveCooAt = 0;
+    let lastMathCraneChimeAt = 0;
+    let seagullPlayCount = 0;
+    let doveAudioCtx = null;
+    const DESERT_DOVE_COOLDOWN_MS = 14000;
+    const MATH_CRANE_COOLDOWN_MS = 14000;
+    let rareAmbientTimer = 0;
+    let lastAnnouncedIdx = 0;
+    let lockShakeTimer = 0;
+    let plaqueRafId = 0;
+    let currentWorldId = 'ocean';
+    let api = null;
+
+    const mapBgm = new Audio('../../assets/audio/map-bgm.mp3');
+    mapBgm.preload = 'auto';
+    mapBgm.loop = true;
+    mapBgm.volume = MAP_BGM_VOLUME;
+
+    const seagullAudio = new Audio(SEAGULL_CALL_SRC);
+    seagullAudio.preload = 'auto';
+    seagullAudio.loop = false;
+    seagullAudio.volume = SEAGULL_CALL_VOLUME;
+
+    const rareAmbientAudio = new Audio(RARE_SPLASH_SRC);
+    rareAmbientAudio.preload = 'auto';
+    rareAmbientAudio.loop = false;
+    rareAmbientAudio.volume = RARE_SPLASH_VOLUME;
+
+    function syncBgmVolume() {
+      if (isMuted || isVideoPlaying) {
+        if (!mapBgm.paused) mapBgm.pause();
+        return;
+      }
+      mapBgm.volume = (isSpeechPlaying || activeView !== 'map') ? MAP_BGM_DUCK_VOLUME : MAP_BGM_VOLUME;
+      if (audioUnlocked && mapBgm.paused && !document.hidden) {
+        mapBgm.play().catch(() => {});
+      }
+    }
+
+    function stopRareAmbient() {
+      if (rareAmbientTimer) {
+        clearTimeout(rareAmbientTimer);
+        rareAmbientTimer = 0;
+      }
+      rareAmbientAudio.pause();
+      rareAmbientAudio.currentTime = 0;
+    }
+
+    function playRareAmbient() {
+      rareAmbientTimer = 0;
+      if (isMuted || document.hidden || activeView !== 'map' || currentWorldId !== 'ocean') return;
+      rareAmbientAudio.currentTime = 0;
+      rareAmbientAudio.volume = RARE_SPLASH_VOLUME;
+      rareAmbientAudio.play().catch(() => scheduleRareAmbient());
+    }
+
+    function scheduleRareAmbient() {
+      if (isMuted || document.hidden || activeView !== 'map' || currentWorldId !== 'ocean' || rareAmbientTimer || !rareAmbientAudio.paused) return;
+      const delay = RARE_SPLASH_MIN_DELAY_MS + Math.random() * (RARE_SPLASH_MAX_DELAY_MS - RARE_SPLASH_MIN_DELAY_MS);
+      rareAmbientTimer = setTimeout(playRareAmbient, delay);
+    }
+
+    rareAmbientAudio.addEventListener('ended', () => scheduleRareAmbient());
+    rareAmbientAudio.addEventListener('error', () => scheduleRareAmbient());
+
+    function ensureAmbientAudioStarted() {
+      if (isMuted || document.hidden || isVideoPlaying) return;
+      syncBgmVolume();
+      if (mapBgm.paused) {
+        mapBgm.play().then(() => {
+          audioUnlocked = true;
+          scheduleRareAmbient();
+        }).catch(() => {});
+      } else {
+        audioUnlocked = true;
+        scheduleRareAmbient();
+      }
+    }
+
+    function playSeagullCall(force = false) {
+      if (isMuted || document.hidden || activeView !== 'map') return;
+      const nowMs = Date.now();
+      if (!force && (nowMs - lastSeagullCallAt < SEAGULL_CALL_COOLDOWN_MS || !seagullAudio.paused)) return;
+      seagullAudio.currentTime = 0;
+      seagullAudio.volume = SEAGULL_CALL_VOLUME;
+      seagullAudio.play().then(() => {
+        audioUnlocked = true;
+        lastSeagullCallAt = Date.now();
+        seagullPlayCount += 1;
+      }).catch(() => {});
+    }
+
+    function playDesertDoveCoo(force = false) {
+      if (isMuted || document.hidden || activeView !== 'map' || currentWorldId !== 'desert') return;
+      if (!audioUnlocked) return;
+      const nowMs = Date.now();
+      if (!force && (nowMs - lastDesertDoveCooAt < DESERT_DOVE_COOLDOWN_MS)) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = uiSfx.ctx || doveAudioCtx || (doveAudioCtx = new AudioCtx());
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+          if (!force) return;
+        }
+        lastDesertDoveCooAt = nowMs;
+
+        // Warm spotted-dove phrase ("咕——咕·咕") filtered softly into desert ambient soundscape
+        const master = ctx.createGain();
+        const lpf = ctx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.value = 900;
+        master.gain.value = 0.085;
+        lpf.connect(master);
+        master.connect(ctx.destination);
+
+        const t0 = ctx.currentTime + 0.02;
+        const notes = [
+          { start: 0.00, dur: 0.36, f0: 425, fMid: 470, f1: 435, peak: 0.85, vibrato: true },
+          { start: 0.46, dur: 0.18, f0: 455, fMid: 448, f1: 430, peak: 0.72, vibrato: false },
+          { start: 0.70, dur: 0.32, f0: 450, fMid: 440, f1: 405, peak: 0.78, vibrato: true },
+        ];
+
+        for (const n of notes) {
+          const s = t0 + n.start;
+          const e = s + n.dur;
+          const oscSine = ctx.createOscillator();
+          const oscTri = ctx.createOscillator();
+          const triGain = ctx.createGain();
+          const env = ctx.createGain();
+
+          oscSine.type = 'sine';
+          oscTri.type = 'triangle';
+          triGain.gain.value = 0.16;
+
+          oscSine.frequency.setValueAtTime(n.f0, s);
+          oscSine.frequency.linearRampToValueAtTime(n.fMid, s + n.dur * 0.42);
+          oscSine.frequency.exponentialRampToValueAtTime(n.f1, e);
+          oscTri.frequency.setValueAtTime(n.f0, s);
+          oscTri.frequency.linearRampToValueAtTime(n.fMid, s + n.dur * 0.42);
+          oscTri.frequency.exponentialRampToValueAtTime(n.f1, e);
+
+          env.gain.setValueAtTime(0.0001, s);
+          env.gain.linearRampToValueAtTime(n.peak, s + 0.045);
+          env.gain.setValueAtTime(n.peak * 0.9, e - 0.07);
+          env.gain.exponentialRampToValueAtTime(0.0001, e);
+
+          oscSine.connect(env);
+          oscTri.connect(triGain);
+          triGain.connect(env);
+          env.connect(lpf);
+
+          if (n.vibrato) {
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.value = 26;
+            lfoGain.gain.value = 0.12;
+            lfo.connect(lfoGain);
+            lfoGain.connect(env.gain);
+            lfo.start(s);
+            lfo.stop(e + 0.02);
+          }
+
+          oscSine.start(s);
+          oscTri.start(s);
+          oscSine.stop(e + 0.02);
+          oscTri.stop(e + 0.02);
+        }
+      } catch (_) {}
+    }
+
+    function playMathCraneChime(force = false) {
+      if (isMuted || document.hidden || activeView !== 'map' || currentWorldId !== 'math') return;
+      if (!audioUnlocked) return;
+      const nowMs = Date.now();
+      if (!force && (nowMs - lastMathCraneChimeAt < MATH_CRANE_COOLDOWN_MS)) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = uiSfx.ctx || doveAudioCtx || (doveAudioCtx = new AudioCtx());
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+          if (!force) return;
+        }
+        lastMathCraneChimeAt = nowMs;
+
+        const master = ctx.createGain();
+        const lpf = ctx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.value = 1900;
+        master.gain.value = 0.075;
+        lpf.connect(master);
+        master.connect(ctx.destination);
+
+        const t0 = ctx.currentTime + 0.02;
+        const freqs = [1046.5, 1318.5, 1568.0];
+        freqs.forEach((freq, i) => {
+          const s = t0 + i * 0.14;
+          const e = s + 0.34;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, s);
+          env.gain.setValueAtTime(0.0001, s);
+          env.gain.linearRampToValueAtTime(0.85, s + 0.015);
+          env.gain.exponentialRampToValueAtTime(0.0001, e);
+          osc.connect(env);
+          env.connect(lpf);
+          osc.start(s);
+          osc.stop(e + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function clearPlayingPulse() {
+      document.querySelectorAll('.is-playing').forEach((el) => el.classList.remove('is-playing'));
+    }
+
+    function stopSpeechClip() {
+      clipToken += 1;
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+      }
+      clearPlayingPulse();
+      isSpeechPlaying = false;
+      syncBgmVolume();
+    }
+
+    function playClip(src, pulseEl = null) {
+      if (!src) return;
+      clearPlayingPulse();
+      if (isMuted) return;
+      try {
+        clipToken += 1;
+        const token = clipToken;
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        }
+        isSpeechPlaying = true;
+        syncBgmVolume();
+        if (pulseEl) pulseEl.classList.add('is-playing');
+        activeAudio = new Audio(src);
+        const restoreSpeechDuck = () => {
+          if (token === clipToken) {
+            if (pulseEl) pulseEl.classList.remove('is-playing');
+            isSpeechPlaying = false;
+            syncBgmVolume();
+          }
+        };
+        activeAudio.addEventListener('ended', restoreSpeechDuck);
+        activeAudio.addEventListener('error', restoreSpeechDuck);
+        activeAudio.play().catch(restoreSpeechDuck);
+      } catch (_) {}
+    }
+
+    function playPaperFlip(up = true) {
+      if (isMuted) return;
+      try {
+        uiSfx.unlock();
+        uiSfx.flap({ size: 0.42, up, pan: 0, seed: up ? 13 : 29 });
+      } catch (_) {}
+    }
+
+    function syncStarUI() {
+      document.getElementById('star-count').textContent = String(starCount);
+      document.getElementById('passport-stars').textContent = String(starCount);
+      const levelStarEl = document.getElementById('level-star-count');
+      if (levelStarEl) levelStarEl.textContent = String(starCount);
+    }
+
+    // Hand-drawn colorful pictorial emblems per storybook world (zero OS emojis)
+    const ISLAND_ICON_SVGS = {
+      mom: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 13.5L14 5.5l9.5 8" stroke="#472c16" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13h15v10.5h-15V13z" fill="#faf1dc" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M5 13L14 5.5 23 13H5z" fill="#e87a58" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><rect x="11.5" y="16.5" width="5" height="7" rx="1.5" fill="#48c4b7" stroke="#472c16" stroke-width="1.7"/><path d="M21 5.5c.9-1.1 2.7-.9 3.2.5.4 1.1-.4 2.4-3.2 4.2-2.8-1.8-3.6-3.1-3.2-4.2.5-1.4 2.3-1.6 3.2-.5z" fill="#e87a58" stroke="#472c16" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+      dad: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9.5 23.5L11.5 9h5l2 14.5h-9z" fill="#faf1dc" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M10.8 14h6.4M10.1 18.8h7.8" stroke="#248f85" stroke-width="2.8" stroke-linecap="square"/><rect x="10.8" y="6" width="6.4" height="3.2" rx="1" fill="#f6c959" stroke="#472c16" stroke-width="1.7"/><path d="M10 6l4-3.2L18 6h-8z" fill="#e87a58" stroke="#472c16" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.5 7.5l2.5.6M20 8.1l2.5-.6" stroke="#f6c959" stroke-width="2" stroke-linecap="round"/></svg>`,
+      apple: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 9c1.8-2.4 5.5-2.6 7-.6 1.9 2.6.8 9.2-2.2 13.2-1.5 1.9-3.1 2-4.8 1-1.7 1-3.3.9-4.8-1C6.2 17.6 5.1 11 7 8.4 8.5 6.4 12.2 6.6 14 9z" fill="#e87a58" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M14 8.5c0-2.4 1.1-4.1 2.5-5" stroke="#472c16" stroke-width="2" stroke-linecap="round"/><path d="M14.5 6.8c2.2-1.6 4.9-1.5 5.6.3-1.4 1.6-3.9 1.6-5.6-.3z" fill="#72be5e" stroke="#472c16" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10.2" cy="12.2" r="1.4" fill="#fffaf0"/></svg>`,
+      dog: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><ellipse cx="7.5" cy="13" rx="3" ry="5.5" transform="rotate(14 7.5 13)" fill="#b8763e" stroke="#472c16" stroke-width="1.8"/><ellipse cx="20.5" cy="13" rx="3" ry="5.5" transform="rotate(-14 20.5 13)" fill="#b8763e" stroke="#472c16" stroke-width="1.8"/><circle cx="14" cy="14.5" r="7.2" fill="#f6c959" stroke="#472c16" stroke-width="2"/><circle cx="11.4" cy="13.2" r="1.2" fill="#472c16"/><circle cx="16.6" cy="13.2" r="1.2" fill="#472c16"/><ellipse cx="14" cy="16.2" rx="2" ry="1.3" fill="#472c16"/><path d="M12.2 18.2c1 1.1 2.6 1.1 3.6 0" stroke="#472c16" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      star: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.9-4.7 6.7-.9L14 4.2z" fill="#f6c959" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="14.2" r="1.8" fill="#fffaf0"/></svg>`,
+    };
+
+    const DESERT_ICON_SVGS = {
+      good_morning: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="20.5" cy="7.5" r="3.4" fill="#f6c959" stroke="#472c16" stroke-width="1.6"/><path d="M4 22.5L13.5 7l9.5 15.5H4z" fill="#f6c959" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7L17 22.5H4L13.5 7z" fill="#ebba68" stroke="#472c16" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+      how_are_you: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="21.5" rx="9" ry="3.2" fill="#48c4b7" stroke="#472c16" stroke-width="1.7"/><path d="M6.5 20.5L14 7.5l7.5 13h-15z" fill="#faf1dc" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M14 7.5l3.5 13h-7l3.5-13z" fill="#e87a58" stroke="#472c16" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+      see_you_later: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 23V9.5C5 6.5 9 5 14 5s9 1.5 9 4.5V23h-4.5v-7.2c0-2.4-2-4.3-4.5-4.3s-4.5 1.9-4.5 4.3V23H5z" fill="#e87a58" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="7.5" width="14" height="2.4" rx="1" fill="#48c4b7"/></svg>`,
+      good_night: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M10.5 23.5L12.3 7.5 14 4.2l1.7 3.3 1.8 16h-7z" fill="#f6c959" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M21.5 10.8a4.2 4.2 0 01-4.8-4.8 4.2 4.2 0 104.8 4.8z" fill="#f6c959" stroke="#472c16" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+      have_fun: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="11" width="16" height="12.5" rx="2" fill="#faf1dc" stroke="#472c16" stroke-width="2"/><path d="M5.5 11L14 5l8.5 6h-17z" fill="#e87a58" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 23.5v-5.8a2.5 2.5 0 015 0v5.8" fill="#48c4b7" stroke="#472c16" stroke-width="1.8"/></svg>`,
+    };
+
+    const MATH_ICON_SVGS = {
+      num_one: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="15.5" r="7.5" fill="#e87a58" stroke="#472c16" stroke-width="2"/><path d="M14 8c0-2 1-3.4 2.3-4.2" stroke="#472c16" stroke-width="2" stroke-linecap="round"/><path d="M14.5 6.8c2-.9 4-.4 4.4 1-1.3 1.1-3.1.9-4.4-1z" fill="#72be5e" stroke="#472c16" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 13.5l2-1.4v6.8" stroke="#fffaf0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      num_two: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="9.8" cy="16" r="5.2" fill="#e87a58" stroke="#472c16" stroke-width="1.9"/><circle cx="18.2" cy="16" r="5.2" fill="#48c4b7" stroke="#472c16" stroke-width="1.9"/><path d="M9.8 10.6V8M18.2 10.6V8" stroke="#472c16" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      num_three: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4.5" y="13" width="8.5" height="8.5" rx="1.6" fill="#e87a58" stroke="#472c16" stroke-width="1.8"/><rect x="15" y="13" width="8.5" height="8.5" rx="1.6" fill="#53b7ec" stroke="#472c16" stroke-width="1.8"/><path d="M14 4.5l5.5 8h-11l5.5-8z" fill="#f6c959" stroke="#472c16" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      compare_most: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 6.5V22M8.5 22h11" stroke="#472c16" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 11.5L22.5 8.5" stroke="#7b64b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="15.5" r="3" fill="#e87a58" stroke="#472c16" stroke-width="1.7"/><circle cx="21" cy="12" r="2.2" fill="#48c4b7" stroke="#472c16" stroke-width="1.7"/></svg>`,
+      star_castle: `<svg class="sb-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="7" y="12.5" width="14" height="10.5" rx="1.6" fill="#faf1dc" stroke="#472c16" stroke-width="2"/><path d="M6.5 12.5L14 6l7.5 6.5h-15z" fill="#7b64b8" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/><path d="M14 2.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2z" fill="#f6c959" stroke="#472c16" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+    };
+
+    const OCEAN_LEVEL_DATA = [
+      { id: 'mom',   num: '01', word: 'Mom',   zh: '妈妈', distractor: 'Dad',  img: '../../assets/redesign-v2/card-mom.webp',   videoSrc: '../../assets/video/free-levels/level-01-mom.mp4', questionAudio: '../../assets/audio/questions-holly/level-01-mom.mp3' },
+      { id: 'dad',   num: '02', word: 'Dad',   zh: '爸爸', distractor: 'Mom',  img: '../../assets/redesign-v2/card-dad.webp',   videoSrc: '../../assets/video/free-levels/level-02-dad.mp4', questionAudio: '../../assets/audio/questions-holly/level-02-dad.mp3' },
+      { id: 'apple', num: '03', word: 'Apple', zh: '苹果', distractor: 'Dog',  img: '../../assets/redesign-v2/card-apple.webp', videoSrc: null,                                            questionAudio: '../../assets/audio/questions-holly/level-51-apple.mp3' },
+      { id: 'dog',   num: '04', word: 'Dog',   zh: '小狗', distractor: 'Car',  img: '../../assets/redesign-v2/card-dog.webp',   videoSrc: '../../assets/video/free-levels/level-09-dog.mp4', questionAudio: '../../assets/audio/questions-holly/level-09-dog.mp3' },
+      { id: 'star',  num: '05', word: 'Star',  zh: '星星', distractor: 'Book', img: null,                                       videoSrc: null,                                            questionAudio: '../../assets/audio/questions-holly/level-73-star.mp3' },
+    ];
+
+    const DESERT_LEVEL_DATA = [
+      { id: 'good_morning',  num: '01', word: 'Good morning!',  zh: '早上好',   distractor: 'Good night!',    videoSrc: '../../assets/video/desert-levels/level-001-good-morning.mp4',  questionAudio: '../../assets/audio/words/good_morning.mp3' },
+      { id: 'how_are_you',   num: '02', word: 'How are you?',   zh: '你好吗',   distractor: 'Thank you!',     videoSrc: '../../assets/video/desert-levels/level-002-how-are-you.mp4',   questionAudio: '../../assets/audio/words/how_are_you.mp3' },
+      { id: 'see_you_later', num: '03', word: 'See you later!', zh: '待会儿见', distractor: 'Goodbye!',       videoSrc: '../../assets/video/desert-levels/level-003-see-you-later.mp4', questionAudio: '../../assets/audio/words/see_you_later.mp3' },
+      { id: 'good_night',    num: '04', word: 'Good night!',    zh: '晚安',     distractor: 'Good morning!',  videoSrc: '../../assets/video/desert-levels/level-004-good-night.mp4',    questionAudio: '../../assets/audio/questions-holly/level-100-good-night.mp3' },
+      { id: 'have_fun',      num: '05', word: 'Have fun!',      zh: '玩得开心', distractor: "You're welcome!", videoSrc: '../../assets/video/desert-levels/level-005-have-fun.mp4',      questionAudio: '../../assets/audio/words/have_fun.mp3' },
+    ];
+
+    const MATH_LEVEL_DATA = [
+      {
+        id: 'num_one',
+        num: '01',
+        word: '1 · 点名苹果',
+        zh: '1 个苹果',
+        videoSrc: '../../assets/video/math-story/level-022-num-one.mp4',
+        questionAudio: '../../assets/audio/questions-holly/math-count-1-apple.mp3',
+        mathQuiz: { mode: 'count', prompt: '哪一盘是 <strong>1 个苹果</strong>？', correctCount: 1, distractorCount: 3, showDigit: true },
+      },
+      {
+        id: 'num_two',
+        num: '02',
+        word: '2 · 成双果篮',
+        zh: '2 个苹果',
+        videoSrc: '../../assets/video/math-story/level-023-num-two.mp4',
+        questionAudio: '../../assets/audio/questions-holly/math-count-2-apple.mp3',
+        mathQuiz: { mode: 'count', prompt: '哪一盘是 <strong>2 个苹果</strong>？', correctCount: 2, distractorCount: 4, showDigit: true },
+      },
+      {
+        id: 'num_three',
+        num: '03',
+        word: '3 · 积木算珠',
+        zh: '3 个苹果',
+        videoSrc: '../../assets/video/math-story/level-024-num-three.mp4',
+        questionAudio: '../../assets/audio/questions-holly/math-count-3-apple.mp3',
+        mathQuiz: { mode: 'count', prompt: '哪一盘是 <strong>3 个苹果</strong>？', correctCount: 3, distractorCount: 1, showDigit: true },
+      },
+      {
+        id: 'compare_most',
+        num: '04',
+        word: '天平比多少',
+        zh: '最多的一盘',
+        videoSrc: '../../assets/video/math-story/level-007-sink-side.mp4',
+        questionAudio: '../../assets/audio/questions-holly/math-q-most-apple.mp3',
+        mathQuiz: { mode: 'most', prompt: '哪一盘苹果 <strong>最多</strong>？', correctCount: 4, distractorCount: 2, showDigit: false },
+      },
+      {
+        id: 'star_castle',
+        num: '05',
+        word: '5 · 星星城堡',
+        zh: '5 个苹果',
+        videoSrc: '../../assets/video/math-story/level-026-num-five.mp4',
+        questionAudio: '../../assets/audio/questions-holly/math-count-5-apple.mp3',
+        mathQuiz: { mode: 'count', prompt: '哪一盘是 <strong>5 个苹果</strong>？', correctCount: 5, distractorCount: 2, showDigit: true },
+      },
+    ];
+
+    const WORLDS = {
+      ocean: {
+        id: 'ocean',
+        title: '魔法立体书海岛 · Papercraft 3D 立体绘本',
+        bgmSrc: '../../assets/audio/map-bgm.mp3',
+        progressKey: 'papercraft-island-progress-v1',
+        stops: ISLANDS,
+        levels: OCEAN_LEVEL_DATA,
+        icons: ISLAND_ICON_SVGS,
+        mount: createPapercraftMap,
+        canvasAria: 'Papercraft 3D 立体书海岛地图',
+        explorerTitle: 'Lv.2 海岛小小航海家',
+        mascots: {
+          wave: './assets/mascot-ocean-wave.webp',
+          cheer: './assets/mascot-ocean-cheer.webp',
+          encourage: './assets/mascot-ocean-encourage.webp',
+        },
+      },
+      desert: {
+        id: 'desert',
+        title: '金色奇幻沙漠 · Papercraft 3D 立体绘本',
+        bgmSrc: '../../assets/audio/desert-map-bgm.mp3',
+        progressKey: 'papercraft-desert-progress-v1',
+        stops: DESERT_STOPS,
+        levels: DESERT_LEVEL_DATA,
+        icons: DESERT_ICON_SVGS,
+        mount: createPapercraftDesertMap,
+        canvasAria: 'Papercraft 3D 金色奇幻沙漠地图',
+        explorerTitle: 'Lv.2 沙漠小小探险家',
+        mascots: {
+          wave: './assets/mascot-desert-wave.webp',
+          cheer: './assets/mascot-desert-cheer.webp',
+          encourage: './assets/mascot-desert-encourage.webp',
+        },
+      },
+      math: {
+        id: 'math',
+        title: '星星数字城堡 · Papercraft 3D 立体绘本',
+        bgmSrc: '../../assets/audio/math-map-bgm.mp3',
+        progressKey: 'papercraft-math-progress-v1',
+        stops: MATH_STOPS,
+        levels: MATH_LEVEL_DATA,
+        icons: MATH_ICON_SVGS,
+        mount: createPapercraftMathMap,
+        canvasAria: 'Papercraft 3D 星星数字城堡地图',
+        explorerTitle: 'Lv.2 数学小小建筑师',
+        mascots: {
+          wave: './assets/mascot-math-wave.webp',
+          cheer: './assets/mascot-math-cheer.webp',
+          encourage: './assets/mascot-math-encourage.webp',
+        },
+      },
+    };
+
+    function getWorldMascot(pose = 'wave') {
+      const worldCfg = WORLDS[currentWorldId] || WORLDS.ocean;
+      return (worldCfg.mascots && worldCfg.mascots[pose]) || WORLDS.ocean.mascots.wave;
+    }
+
+    // ================= Dual-World Progress & 3D Map Controller =================
+    let activeStops = ISLANDS;
+    let activeLevels = OCEAN_LEVEL_DATA;
+    let activeIcons = ISLAND_ICON_SVGS;
+    let progressKey = WORLDS.ocean.progressKey;
+    const completedIds = new Set();
+    let maxUnlockedIdx = 0;
+
+    function readWorldCompletedCount(worldId) {
+      const cfg = WORLDS[worldId];
+      if (!cfg) return 0;
+      try {
+        const saved = JSON.parse(localStorage.getItem(cfg.progressKey) || 'null');
+        if (saved && Array.isArray(saved.completed)) {
+          return saved.completed.filter((id) => cfg.stops.some((s) => s.id === id)).length;
+        }
+      } catch (_) {}
+      return 0;
+    }
+
+    function computeMaxUnlockedIdx() {
+      let idx = 0;
+      while (idx < activeStops.length - 1 && completedIds.has(activeStops[idx].id)) {
+        idx += 1;
+      }
+      return idx;
+    }
+
+    function loadWorldProgress(worldId) {
+      const cfg = WORLDS[worldId] || WORLDS.ocean;
+      progressKey = cfg.progressKey;
+      completedIds.clear();
+      try {
+        const saved = JSON.parse(localStorage.getItem(progressKey) || 'null');
+        if (saved && Array.isArray(saved.completed)) {
+          saved.completed.forEach((id) => {
+            if (activeStops.some((s) => s.id === id)) completedIds.add(id);
+          });
+        }
+      } catch (_) {}
+      maxUnlockedIdx = computeMaxUnlockedIdx();
+      starCount = completedIds.size;
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(progressKey, JSON.stringify({ completed: [...completedIds] }));
+      } catch (_) {}
+    }
+
+    let plaques = [];
+    let jumpBtns = [];
+    const foldBtn = document.getElementById('btn-fold');
+    const heroPlayBtn = document.getElementById('btn-hero-play');
+    const lockHintPill = document.getElementById('lock-hint-pill');
+    const lockHintText = document.getElementById('lock-hint-text');
+    const lockReturnBtn = document.getElementById('btn-lock-return');
+
+    const isIslandUnlocked = (idx) => idx <= maxUnlockedIdx;
+    const isIslandCompleted = (idx) => completedIds.has(activeStops[idx]?.id);
+
+    const MINI_LOCK_SVG = `<svg class="jump-badge-svg" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M8 10.5V8a4 4 0 018 0v2.5" stroke="#472c16" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="3" fill="#f6c959" stroke="#472c16" stroke-width="2"/></svg>`;
+    const MINI_DONE_SVG = `<svg class="jump-badge-svg" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.4 4.4L18.8 8" stroke="#fffdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    function triggerLockedHint(targetIdx) {
+      playPaperFlip(false);
+      syncProgressionUI(api?.getState?.());
+      const shakeTargets = [heroPlayBtn, plaques[targetIdx], lockHintPill].filter(Boolean);
+      shakeTargets.forEach((el) => el.classList.remove('is-shaking'));
+      void heroPlayBtn.offsetWidth;
+      shakeTargets.forEach((el) => el.classList.add('is-shaking'));
+      if (lockShakeTimer) clearTimeout(lockShakeTimer);
+      lockShakeTimer = setTimeout(() => {
+        shakeTargets.forEach((el) => el.classList.remove('is-shaking'));
+      }, 440);
+    }
+
+    function requestIslandEntry(idx) {
+      if (!isIslandUnlocked(idx)) {
+        triggerLockedHint(idx);
+        return false;
+      }
+      openQuizFor(activeStops[idx].id);
+      return true;
+    }
+
+    function updateBookshelfUI() {
+      ['ocean', 'desert', 'math'].forEach((wId) => {
+        const isCur = currentWorldId === wId;
+        const doneCount = isCur ? completedIds.size : readWorldCompletedCount(wId);
+        const tagEl = document.getElementById(`book-tag-${wId}`);
+        const progEl = document.getElementById(`book-progress-${wId}`);
+        const actEl = document.getElementById(`book-action-${wId}`);
+        const mascotEl = document.getElementById(`book-mascot-${wId}`);
+        if (tagEl) tagEl.textContent = isCur ? '正在读' : '可试玩';
+        if (progEl) progEl.textContent = `进度 ${doneCount} / 5 关`;
+        if (actEl) actEl.textContent = isCur ? '回到这一册' : '翻开这一册';
+        if (mascotEl) mascotEl.hidden = !isCur;
+      });
+    }
+
+    function syncProgressionUI(st = api?.getState?.()) {
+      const selectedIdx = st ? st.selectedIdx : 0;
+      const foldedFlat = st ? st.foldedFlat : false;
+
+      plaques.forEach((p, i) => {
+        const unlocked = isIslandUnlocked(i);
+        p.classList.toggle('is-locked', !unlocked);
+        p.classList.toggle('is-completed', isIslandCompleted(i));
+      });
+      jumpBtns.forEach((b, i) => {
+        const unlocked = isIslandUnlocked(i);
+        const done = isIslandCompleted(i);
+        b.classList.toggle('is-locked', !unlocked);
+        b.classList.toggle('is-completed', done);
+        const stp = activeStops[i];
+        if (stp) b.setAttribute('aria-label', `${stp.num} ${stp.word}${unlocked ? '' : '（未解锁）'}`);
+      });
+
+      const selectedUnlocked = isIslandUnlocked(selectedIdx);
+      const selectedCompleted = isIslandCompleted(selectedIdx);
+      const selStop = activeStops[selectedIdx] || activeStops[0];
+      heroPlayBtn.classList.toggle('is-locked', !selectedUnlocked);
+      heroPlayBtn.classList.toggle('is-completed', selectedCompleted);
+      if (selectedUnlocked) {
+        heroPlayBtn.title = `开始 ${selStop.num} ${selStop.word}`;
+        heroPlayBtn.setAttribute('aria-label', `开始 ${selStop.num} ${selStop.word}`);
+      } else {
+        heroPlayBtn.title = `先完成第 ${maxUnlockedIdx + 1} 关解锁`;
+        heroPlayBtn.setAttribute('aria-label', `先完成第 ${maxUnlockedIdx + 1} 关解锁`);
+      }
+
+      const showLockHint = activeView === 'map' && !foldedFlat && !selectedUnlocked;
+      lockHintPill.classList.toggle('is-visible', showLockHint);
+      lockHintPill.setAttribute('aria-hidden', String(!showLockHint));
+
+      const nextPlayable = activeStops[maxUnlockedIdx] || activeStops[0];
+      lockHintText.textContent = `先完成第 ${maxUnlockedIdx + 1} 关`;
+      const miniEmblem = activeIcons[nextPlayable.id] || Object.values(activeIcons)[0];
+      lockReturnBtn.innerHTML = `
+        <span class="lock-return-emblem" aria-hidden="true">${miniEmblem}</span>
+        <span class="lock-return-num">${String(maxUnlockedIdx + 1).padStart(2, '0')}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      `;
+      lockReturnBtn.setAttribute('aria-label', `回到第 ${maxUnlockedIdx + 1} 关`);
+      updateBookshelfUI();
+      syncStarUI();
+    }
+
+    function syncPlaques() {
+      if (!api) return;
+      const st = api.getState();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const compact = vh <= 480;
+      const minTop = compact ? 62 : 84;
+      const maxBottom = vh - (compact ? 74 : 104);
+      const anchors = api.getProjectedAnchors();
+
+      const items = anchors.map((a, idx) => {
+        const el = plaques[idx];
+        if (!el) return null;
+        const offscreen = !a.visible || a.x < -30 || a.x > vw + 30 || st.foldedFlat || activeView !== 'map';
+        if (offscreen) return { el, a, offscreen, halfW: 0, h: 0 };
+        return {
+          el,
+          a,
+          offscreen: false,
+          halfW: Math.max(66, Math.ceil(el.offsetWidth * 0.5)),
+          h: Math.max(36, el.offsetHeight),
+        };
+      }).filter(Boolean);
+
+      for (const item of items) {
+        item.el.classList.toggle('is-hidden', item.offscreen);
+        if (!item.offscreen) {
+          const minX = item.halfW + 10;
+          const maxX = Math.max(minX, vw - item.halfW - 10);
+          const minY = minTop + item.h;
+          const maxY = Math.max(minY, maxBottom);
+          const cx = Math.max(minX, Math.min(maxX, item.a.x));
+          const cy = Math.max(minY, Math.min(maxY, item.a.y));
+          item.el.style.left = cx.toFixed(1) + 'px';
+          item.el.style.top = cy.toFixed(1) + 'px';
+        }
+      }
+      plaqueRafId = requestAnimationFrame(syncPlaques);
+    }
+
+    async function loadWorld(worldId, { updateUrl = true } = {}) {
+      const targetId = WORLDS[worldId] ? worldId : 'ocean';
+      const cfg = WORLDS[targetId];
+
+      if (plaqueRafId) {
+        cancelAnimationFrame(plaqueRafId);
+        plaqueRafId = 0;
+      }
+      if (api) {
+        api.dispose();
+        api = null;
+        const freshCanvas = activeCanvasClone(canvas);
+        canvas.replaceWith(freshCanvas);
+        canvas = freshCanvas;
+      }
+
+      currentWorldId = targetId;
+      activeStops = cfg.stops;
+      activeLevels = cfg.levels;
+      activeIcons = cfg.icons;
+      lastAnnouncedIdx = 0;
+      loadWorldProgress(targetId);
+
+      document.body.dataset.world = targetId;
+      document.title = cfg.title;
+      canvas.setAttribute('aria-label', cfg.canvasAria);
+
+      const passportImg = document.getElementById('passport-avatar-img');
+      if (passportImg) passportImg.src = getWorldMascot('wave');
+      const passportLevelEl = document.getElementById('passport-level-badge');
+      if (passportLevelEl && cfg.explorerTitle) passportLevelEl.textContent = cfg.explorerTitle;
+      const quizCoachEl = document.getElementById('quiz-mascot-img');
+      if (quizCoachEl) quizCoachEl.src = getWorldMascot('wave');
+
+      if (updateUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('world', targetId);
+          history.replaceState(null, '', url);
+        } catch (_) {}
+      }
+
+      if (targetId !== 'ocean') {
+        stopRareAmbient();
+        seagullAudio.pause();
+        seagullAudio.currentTime = 0;
+      }
+
+      if (!mapBgm.src.endsWith(cfg.bgmSrc.replace(/^(\.\.\/)+/, ''))) {
+        const wasPlaying = !mapBgm.paused;
+        mapBgm.pause();
+        mapBgm.src = cfg.bgmSrc;
+        mapBgm.currentTime = 0;
+        if (wasPlaying || audioUnlocked) ensureAmbientAudioStarted();
+      }
+
+      plaqueLayer.innerHTML = '';
+      jumpRail.innerHTML = '';
+      plaques = [];
+      jumpBtns = [];
+
+      api = await cfg.mount({
+        canvas,
+        onIslandSelect(idx, wasSame, meta = {}) {
+          const st = api.getState();
+          if (meta.source === 'canvas-click' && wasSame && !st.isSailing) {
+            requestIslandEntry(idx);
+            return;
+          }
+          if (idx !== lastAnnouncedIdx) {
+            lastAnnouncedIdx = idx;
+            if (isIslandUnlocked(idx)) playClip(activeStops[idx].audio);
+            else playPaperFlip(false);
+          }
+        },
+        onSeagullCall(force) {
+          if (currentWorldId === 'ocean') playSeagullCall(force);
+          else if (currentWorldId === 'desert') playDesertDoveCoo(force);
+          else if (currentWorldId === 'math') playMathCraneChime(force);
+        },
+        onStateChange(st) {
+          plaques.forEach((p, i) => p.classList.toggle('is-selected', i === st.selectedIdx));
+          jumpBtns.forEach((b, i) => b.classList.toggle('is-active', i === st.selectedIdx));
+          foldBtn.classList.toggle('is-folded', st.foldedFlat);
+          foldBtn.setAttribute('aria-label', st.foldedFlat ? '展开立体书' : '收起立体书');
+          syncProgressionUI(st);
+        },
+      });
+
+      api.setMood(currentMood);
+      api.setMuted(isMuted);
+      api.setOverlayPaused(activeView !== 'map');
+      window.__PAPERCRAFT_MAP__ = api;
+
+      activeStops.forEach((isl, idx) => {
+        const iconSvg = activeIcons[isl.id] || Object.values(activeIcons)[0];
+        const isPhrase = isl.word.length > 8;
+        const plaque = document.createElement('div');
+        plaque.className = 'island-plaque' + (idx === 0 ? ' is-selected' : '') + (isPhrase ? ' is-phrase' : '');
+        plaque.innerHTML = `
+          <span class="plaque-emblem" aria-hidden="true">
+            ${iconSvg}
+            <svg class="plaque-done-star" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.1l6.2-.9L12 2.5z" fill="#f6c959" stroke="#472c16" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="plaque-en">${isl.word}</span>
+          <button class="paper-btn btn-mint plaque-spk" type="button" title="${isl.word}" aria-label="${isl.word}">
+            <svg class="sb-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="#fffaf0"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
+          </button>
+          <span class="plaque-lock-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 10.5V8a4 4 0 018 0v2.5" stroke="#5e3e22" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="3" fill="#f6c959" stroke="#5e3e22" stroke-width="1.9"/><circle cx="12" cy="15.3" r="1.4" fill="#472c16"/></svg>
+          </span>
+        `;
+
+        plaque.addEventListener('click', (e) => {
+          if (e.target.closest('.plaque-spk')) return;
+          const st = api.getState();
+          if (st.selectedIdx === idx && !st.isSailing) {
+            requestIslandEntry(idx);
+            return;
+          }
+          api.sailTo(idx, { source: 'plaque-click' });
+        });
+
+        plaque.querySelector('.plaque-spk').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isIslandUnlocked(idx)) playClip(isl.audio);
+        });
+
+        plaqueLayer.appendChild(plaque);
+        plaques.push(plaque);
+
+        const jb = document.createElement('button');
+        jb.type = 'button';
+        jb.className = 'jump-btn' + (idx === 0 ? ' is-active' : '');
+        jb.setAttribute('aria-label', `${isl.num} ${isl.word}`);
+        jb.title = `${isl.num} ${isl.word}`;
+        jb.innerHTML = `
+          <span class="jump-num">${isl.num}</span>
+          <span class="jump-emblem" aria-hidden="true">${iconSvg}</span>
+          <span class="jump-lock-badge" aria-hidden="true">${MINI_LOCK_SVG}</span>
+          <span class="jump-done-badge" aria-hidden="true">${MINI_DONE_SVG}</span>
+        `;
+        jb.addEventListener('click', () => {
+          const st = api.getState();
+          if (st.selectedIdx === idx && !st.isSailing && Math.abs(st.camTargetX - isl.x) <= 3.5) {
+            requestIslandEntry(idx);
+            return;
+          }
+          api.sailTo(idx, { source: 'dock-click' });
+        });
+        jumpRail.appendChild(jb);
+        jumpBtns.push(jb);
+      });
+
+      syncProgressionUI(api.getState());
+      syncPlaques();
+      return api;
+    }
+
+    function activeCanvasClone(oldCanvas) {
+      const c = document.createElement('canvas');
+      c.id = oldCanvas.id;
+      c.className = oldCanvas.className;
+      return c;
+    }
+
+    heroPlayBtn.addEventListener('click', () => {
+      requestIslandEntry(api.getState().selectedIdx);
+    });
+
+    lockReturnBtn.addEventListener('click', () => {
+      api.sailTo(maxUnlockedIdx, { source: 'api' });
+    });
+
+    const initialWorldParam = new URLSearchParams(window.location.search).get('world');
+    await loadWorld(
+      initialWorldParam === 'desert' || initialWorldParam === 'math' ? initialWorldParam : 'ocean',
+      { updateUrl: false }
+    );
+
+    // ================= Overlay Views Router =================
+    const SHEETS = {
+      bookshelf: document.getElementById('sheet-bookshelf'),
+      quiz: document.getElementById('sheet-quiz'),
+      passport: document.getElementById('sheet-passport'),
+    };
+
+    function openView(viewName, { silent = false, skipDefaultRender = false } = {}) {
+      const target = SHEETS[viewName] ? viewName : 'map';
+      if (target !== activeView) {
+        stopLevelVideo();
+        stopSpeechClip();
+        clearQuizTimers();
+        if (target !== 'quiz') stopCelebration();
+        if (!silent) playPaperFlip(target !== 'map');
+      }
+      activeView = target;
+
+      Object.entries(SHEETS).forEach(([k, el]) => {
+        el.classList.toggle('is-open', k === target);
+      });
+      document.querySelectorAll('#edition-bar .ed-pill[data-view]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.view === target);
+      });
+      document.getElementById('edition-bar').classList.remove('is-expanded');
+
+      api.setOverlayPaused(target !== 'map');
+      syncBgmVolume();
+      if (target !== 'map') {
+        seagullAudio.pause();
+        seagullAudio.currentTime = 0;
+        stopRareAmbient();
+      } else {
+        scheduleRareAmbient();
+      }
+
+      if (target === 'bookshelf') {
+        updateBookshelfUI();
+        if (currentWorldId === 'ocean') {
+          playClip('../../assets/redesign-v2/audio/world-ocean-intro.mp3');
+        }
+      } else if (target === 'quiz' && !skipDefaultRender) {
+        const selectedIdx = api.getState().selectedIdx;
+        const targetIdx = isIslandUnlocked(selectedIdx) ? selectedIdx : maxUnlockedIdx;
+        const targetStop = activeStops[targetIdx] || activeStops[0];
+        openLevelDetail(targetStop.id, { stage: 'quiz', alreadyOpen: true });
+      }
+      syncProgressionUI(api.getState());
+      return activeView;
+    }
+
+    document.querySelectorAll('#edition-bar .ed-pill[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => openView(btn.dataset.view));
+    });
+    document.getElementById('btn-world-shelf').addEventListener('click', () => openView('bookshelf'));
+    document.getElementById('btn-passport').addEventListener('click', () => openView('passport'));
+
+    document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+      btn.addEventListener('click', () => openView('map'));
+    });
+    Object.values(SHEETS).forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) openView('map');
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeView !== 'map') openView('map');
+    });
+
+    // ================= Bookshelf Interactions =================
+    const shelfToast = document.getElementById('shelf-toast-text');
+    document.querySelectorAll('.story-book[data-book]').forEach((book) => {
+      book.addEventListener('click', async () => {
+        const key = book.dataset.book;
+        if (key === 'ocean' || key === 'desert' || key === 'math') {
+          if (currentWorldId !== key) {
+            await loadWorld(key);
+          }
+          openView('map');
+          if (key === 'desert') {
+            shelfToast.textContent = '欢迎来到金色奇幻沙漠！滑屏选关后停留 1.5 秒，小海狸就骑骆驼走过来啦！';
+          } else if (key === 'math') {
+            shelfToast.textContent = '欢迎来到星星数字城堡！小海狸开上木头积木小火车带你玩数学啦！';
+          } else {
+            shelfToast.textContent = '欢迎回到魔法海岛！跟着小海狸继续水上冒险吧。';
+          }
+        } else {
+          playPaperFlip(true);
+          shelfToast.textContent = '更多精彩绘本正在筹备中！';
+        }
+      });
+    });
+
+    // ================= Full-Screen Picture-Book Level Detail & 2-Choice Quiz =================
+    const CORRECT_AUDIO_SRC = '../../assets/audio/feedback-holly/correct.mp3';
+    const WRONG_AUDIO_SRC = '../../assets/audio/feedback-holly/wrong.mp3';
+    const wordAudioSlug = (word) => String(word || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const wordAudioSrc = (word) => `../../assets/audio/words/${wordAudioSlug(word)}.mp3`;
+
+    let levelIdx = 0;
+    let levelStage = 'quiz';
+    let quizState = 'answering';
+    let selectedOptionIdx = null;
+    let roundOptions = [];
+
+    let wrongResetTimer = 0;
+    let correctSpeakTimer = 0;
+    let idleInviteTimer = 0;
+    let celebrationRaf = 0;
+    let celebrationEndAt = 0;
+    let celebrationActive = false;
+    let celebrationParticles = [];
+
+    const levelSpreadEl = document.getElementById('level-book-spread');
+    const stageVideoEl = document.getElementById('stage-video');
+    const stageQuizEl = document.getElementById('stage-quiz');
+    const levelVideoEl = document.getElementById('level-video');
+    const videoPlayOverlay = document.getElementById('btn-video-play');
+    const videoProgressBar = document.getElementById('level-video-progress');
+    const submitBtnEl = document.getElementById('btn-submit-answer');
+    const feedbackEl = document.getElementById('level-feedback');
+    const nextBtnEl = document.getElementById('btn-level-next');
+    const celebrationLayer = document.getElementById('level-celebration');
+    const celebrationCanvas = document.getElementById('celebration-canvas');
+
+    function clearQuizTimers() {
+      if (wrongResetTimer) { clearTimeout(wrongResetTimer); wrongResetTimer = 0; }
+      if (correctSpeakTimer) { clearTimeout(correctSpeakTimer); correctSpeakTimer = 0; }
+      if (idleInviteTimer) { clearTimeout(idleInviteTimer); idleInviteTimer = 0; }
+      document.getElementById('quiz-grid')?.classList.remove('is-idle');
+    }
+
+    function armIdleInvite() {
+      if (idleInviteTimer) clearTimeout(idleInviteTimer);
+      const grid = document.getElementById('quiz-grid');
+      grid?.classList.remove('is-idle');
+      idleInviteTimer = setTimeout(() => {
+        if (activeView === 'quiz' && levelStage === 'quiz' && quizState === 'answering') {
+          grid?.classList.add('is-idle');
+        }
+      }, 8000);
+    }
+
+    function stopLevelVideo() {
+      isVideoPlaying = false;
+      if (levelVideoEl) {
+        try {
+          levelVideoEl.pause();
+          levelVideoEl.currentTime = 0;
+        } catch (_) {}
+      }
+      if (videoProgressBar) videoProgressBar.style.width = '0%';
+      if (videoPlayOverlay) videoPlayOverlay.hidden = false;
+      syncBgmVolume();
+    }
+
+    function stopCelebration() {
+      celebrationActive = false;
+      if (celebrationRaf) {
+        cancelAnimationFrame(celebrationRaf);
+        celebrationRaf = 0;
+      }
+      celebrationParticles = [];
+      celebrationLayer.hidden = true;
+      const ctx = celebrationCanvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+    }
+
+    function resizeCelebrationCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      celebrationCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      celebrationCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      const ctx = celebrationCanvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function startPictureBookCelebration() {
+      stopCelebration();
+      resizeCelebrationCanvas();
+      celebrationLayer.hidden = false;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const colors = ['#48c4b7', '#f6c959', '#ee8767', '#7bc468', '#f2a8b8', '#84bce0'];
+      celebrationParticles = [];
+
+      const spawnParticle = (kind, x, y, vx, vy, colorIdx) => {
+        celebrationParticles.push({
+          kind,
+          x,
+          y,
+          vx,
+          vy,
+          gravity: kind === 'dot' ? 250 : (kind === 'star' ? 280 : 300),
+          drag: kind === 'ribbon' ? 0.990 : 0.986,
+          color: colors[colorIdx % colors.length],
+          backColor: '#fffaf0',
+          length: 54 + Math.random() * 34,
+          width: 9 + Math.random() * 4,
+          size: 7 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 4.2,
+          twist: Math.random() * Math.PI * 2,
+          vTwist: (Math.random() - 0.5) * 6.4,
+          wavePhase: Math.random() * Math.PI * 2,
+          waveFreq: 5.2 + Math.random() * 3.6,
+          swayAmp: 26 + Math.random() * 28,
+          swayFreq: 2.2 + Math.random() * 2.0,
+        });
+      };
+
+      const pickKind = (i) => {
+        const m = i % 10;
+        if (m <= 6) return 'ribbon';
+        if (m <= 8) return 'star';
+        return 'dot';
+      };
+
+      // Gentle side streamers + airy top canopy ribbons (~54 total pieces, zero visual clutter)
+      for (let i = 0; i < 12; i++) {
+        const angleL = -Math.PI * (0.16 + Math.random() * 0.24);
+        const spdL = (0.68 + Math.random() * 0.34) * Math.max(vw * 0.58, vh * 0.95);
+        spawnParticle(pickKind(i), vw * 0.06, vh * 0.86, Math.cos(angleL) * spdL, Math.sin(angleL) * spdL, i);
+
+        const angleR = -Math.PI * (0.60 + Math.random() * 0.24);
+        const spdR = (0.68 + Math.random() * 0.34) * Math.max(vw * 0.58, vh * 0.95);
+        spawnParticle(pickKind(i + 1), vw * 0.94, vh * 0.86, Math.cos(angleR) * spdR, Math.sin(angleR) * spdR, i + 2);
+      }
+
+      for (let i = 0; i < 30; i++) {
+        const x = vw * (0.08 + Math.random() * 0.84);
+        const y = vh * (-0.05 + Math.random() * 0.22);
+        const vx = (Math.random() - 0.5) * 180;
+        const vy = 110 + Math.random() * 220;
+        spawnParticle(pickKind(i + 2), x, y, vx, vy, i + 3);
+      }
+
+      celebrationActive = true;
+      const totalMs = 3100;
+      const startAt = performance.now();
+      celebrationEndAt = startAt + totalMs;
+      const ctx = celebrationCanvas.getContext('2d');
+      const SUB_DT = 0.016;
+      const PRE_ROLL_SEC = 0.28;
+      let simSec = 0;
+
+      const advanceParticles = (dt, tNowSec) => {
+        for (const p of celebrationParticles) {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity * dt;
+          p.x += (p.vx + Math.sin(tNowSec * p.swayFreq + p.wavePhase) * p.swayAmp) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vRot * dt;
+          p.twist += p.vTwist * dt;
+        }
+      };
+
+      while (simSec < PRE_ROLL_SEC) {
+        simSec += SUB_DT;
+        advanceParticles(SUB_DT, simSec);
+      }
+
+      const drawStarPath = (c, outerR, innerR) => {
+        c.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const r = k % 2 === 0 ? outerR : innerR;
+          const a = -Math.PI * 0.5 + (k * Math.PI) / 5;
+          if (k === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        c.closePath();
+      };
+
+      const stepCelebration = (now) => {
+        if (!celebrationActive) return;
+        const elapsed = now - startAt;
+        if (elapsed >= totalMs || !ctx) {
+          stopCelebration();
+          return;
+        }
+        const targetSimSec = Math.min(totalMs * 0.001 + PRE_ROLL_SEC, elapsed * 0.001 + PRE_ROLL_SEC);
+        let guard = 0;
+        while (simSec < targetSimSec && guard < 36) {
+          const stepDt = Math.min(SUB_DT, targetSimSec - simSec);
+          simSec += stepDt;
+          advanceParticles(stepDt, simSec);
+          guard += 1;
+        }
+        const globalAlpha = elapsed > totalMs - 650 ? Math.max(0, (totalMs - elapsed) / 650) : 1;
+
+        ctx.clearRect(0, 0, vw, vh);
+        ctx.save();
+        ctx.globalAlpha = globalAlpha;
+
+        const tSec = simSec;
+        for (const p of celebrationParticles) {
+          const flipScale = Math.cos(p.twist);
+          const faceColor = flipScale >= 0 ? p.color : p.backColor;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.strokeStyle = 'rgba(71, 44, 22, 0.56)';
+          ctx.fillStyle = faceColor;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+
+          if (p.kind === 'ribbon') {
+            const halfLen = p.length * 0.5;
+            const halfW = p.width * (0.28 + 0.72 * Math.abs(flipScale));
+            const segs = 7;
+            const topPts = [];
+            const botPts = [];
+            for (let s = 0; s <= segs; s++) {
+              const u = s / segs;
+              const rx = -halfLen + u * p.length;
+              const curl = Math.sin(u * 4.5 + tSec * p.waveFreq + p.wavePhase) * 10;
+              const taper = Math.sin(u * Math.PI) * 0.35 + 0.65;
+              topPts.push([rx, curl - halfW * 0.5 * taper]);
+              botPts.push([rx, curl + halfW * 0.5 * taper]);
+            }
+            ctx.beginPath();
+            ctx.moveTo(topPts[0][0], topPts[0][1]);
+            for (let s = 1; s < topPts.length; s++) ctx.lineTo(topPts[s][0], topPts[s][1]);
+            for (let s = botPts.length - 1; s >= 0; s--) ctx.lineTo(botPts[s][0], botPts[s][1]);
+            ctx.closePath();
+            ctx.fill();
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+          } else if (p.kind === 'star') {
+            ctx.scale(1, 0.35 + 0.65 * Math.abs(flipScale));
+            drawStarPath(ctx, p.size * 1.0, p.size * 0.45);
+            ctx.fill();
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.44, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 1.15;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+        celebrationRaf = requestAnimationFrame(stepCelebration);
+      };
+      stepCelebration(startAt);
+    }
+
+    function setLevelStage(requestedStage, { playAudio = true } = {}) {
+      const level = activeLevels[levelIdx];
+      const targetStage = requestedStage === 'video' && level.videoSrc ? 'video' : 'quiz';
+      levelStage = targetStage;
+      levelSpreadEl.dataset.levelStage = targetStage;
+
+      if (targetStage === 'video') {
+        clearQuizTimers();
+        stopSpeechClip();
+        stopCelebration();
+        stageQuizEl.hidden = true;
+        stageVideoEl.hidden = false;
+        levelVideoEl.src = level.videoSrc;
+        levelVideoEl.muted = isMuted;
+        levelVideoEl.currentTime = 0;
+        videoProgressBar.style.width = '0%';
+        videoPlayOverlay.hidden = false;
+        isVideoPlaying = false;
+        syncBgmVolume();
+      } else {
+        stopLevelVideo();
+        stageVideoEl.hidden = true;
+        stageQuizEl.hidden = false;
+        renderQuizRound({ playAudio });
+      }
+    }
+
+    function renderQuizRound({ playAudio = true } = {}) {
+      const level = activeLevels[levelIdx];
+      clearQuizTimers();
+      quizState = 'answering';
+      selectedOptionIdx = null;
+
+      // Strictly 2 shuffled choices: visual counting plates for Math, word pairs for Ocean & Desert
+      const mq = level.mathQuiz;
+      const pair = mq
+        ? [
+            {
+              word: `${mq.correctCount} 个苹果`,
+              count: mq.correctCount,
+              isCorrect: true,
+              audio: `../../assets/audio/math-story-theme/num-0${mq.correctCount}.mp3`,
+            },
+            {
+              word: `${mq.distractorCount} 个苹果`,
+              count: mq.distractorCount,
+              isCorrect: false,
+              audio: `../../assets/audio/math-story-theme/num-0${mq.distractorCount}.mp3`,
+            },
+          ]
+        : [
+            { word: level.word, isCorrect: true, audio: wordAudioSrc(level.word) },
+            { word: level.distractor, isCorrect: false, audio: wordAudioSrc(level.distractor) },
+          ];
+      if (Math.random() < 0.5) pair.reverse();
+      roundOptions = pair;
+
+      const mascotEl = document.getElementById('quiz-mascot-img');
+      mascotEl.src = getWorldMascot('wave');
+      mascotEl.classList.remove('is-cheering');
+      document.getElementById('level-question-caption').innerHTML = mq ? mq.prompt : `哪一个是 <strong>「${level.zh}」</strong>？`;
+      document.getElementById('btn-rewatch').hidden = !level.videoSrc;
+
+      submitBtnEl.hidden = true;
+      feedbackEl.hidden = true;
+      feedbackEl.className = 'level-feedback-banner';
+      feedbackEl.innerHTML = '';
+      nextBtnEl.hidden = true;
+
+      const grid = document.getElementById('quiz-grid');
+      grid.innerHTML = '';
+      roundOptions.forEach((opt, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'level-option-card' + (mq ? ' is-math' : (opt.word.length > 8 ? ' is-phrase' : ''));
+        card.dataset.cardId = mq ? `math-${opt.count}` : opt.word.toLowerCase();
+        card.dataset.optionIndex = String(idx);
+        card.setAttribute('aria-label', opt.word);
+
+        const bodyHtml = mq
+          ? `
+            <span class="math-plate-stage" aria-hidden="true">
+              <span class="math-apple-row" data-count="${opt.count}">
+                ${Array.from({ length: opt.count }, () => '<img class="math-apple-token" width="56" height="56" decoding="async" src="../../assets/math-map/quiz/apple-handpaint-depth-v2.webp" alt="">').join('')}
+              </span>
+              ${mq.showDigit ? `<img class="math-digit-badge" width="58" height="58" decoding="async" src="../../assets/math-map/quiz/wood-digits/wood-digit-${opt.count}-v7.webp" alt="">` : ''}
+            </span>
+          `
+          : `<span class="level-option-word">${opt.word}</span>`;
+
+        card.innerHTML = `
+          ${bodyHtml}
+          <span class="level-speak-btn" role="button" tabindex="0" aria-label="${opt.word} 发音">
+            <svg class="sb-icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M10.5 5L5.2 9.2H2v5.6h3.2L10.5 19V5z" fill="#fffaf0" stroke="#472c16" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M15 8.5a4.8 4.8 0 010 7" stroke="#472c16" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="level-result-stamp" aria-hidden="true"></span>
+        `;
+
+        const speakEl = card.querySelector('.level-speak-btn');
+        const speakAction = (e) => {
+          e.stopPropagation();
+          playClip(opt.audio, speakEl);
+        };
+        speakEl.addEventListener('click', speakAction);
+        speakEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            speakAction(e);
+          }
+        });
+        card.addEventListener('click', () => selectOption(idx));
+        grid.appendChild(card);
+      });
+
+      armIdleInvite();
+      if (playAudio && level.questionAudio) {
+        playClip(level.questionAudio, document.getElementById('btn-listen-question'));
+      }
+    }
+
+    function selectOption(idx) {
+      if (quizState !== 'answering') return;
+      const cards = document.querySelectorAll('#quiz-grid .level-option-card');
+      const card = cards[idx];
+      if (!card) return;
+
+      document.getElementById('quiz-grid').classList.remove('is-idle');
+      if (selectedOptionIdx === idx) {
+        selectedOptionIdx = null;
+        card.classList.remove('is-selected');
+        submitBtnEl.hidden = true;
+        armIdleInvite();
+        return;
+      }
+
+      selectedOptionIdx = idx;
+      cards.forEach((c) => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+      submitBtnEl.hidden = false;
+      playPaperFlip(true);
+      const opt = roundOptions[idx];
+      playClip(opt.audio, card.querySelector('.level-speak-btn'));
+    }
+
+    function submitAnswer() {
+      if (selectedOptionIdx === null || quizState !== 'answering') return;
+      const cards = document.querySelectorAll('#quiz-grid .level-option-card');
+      const card = cards[selectedOptionIdx];
+      const opt = roundOptions[selectedOptionIdx];
+      const level = activeLevels[levelIdx];
+      const mascotEl = document.getElementById('quiz-mascot-img');
+      if (!card || !opt) return;
+
+      clearQuizTimers();
+      submitBtnEl.hidden = true;
+
+      if (opt.isCorrect) {
+        quizState = 'correct';
+        const isFirstWin = !completedIds.has(level.id);
+        completedIds.add(level.id);
+        if (isFirstWin) {
+          maxUnlockedIdx = computeMaxUnlockedIdx();
+          starCount = completedIds.size;
+          saveProgress();
+        }
+        syncProgressionUI(api.getState());
+
+        card.classList.remove('is-selected');
+        card.classList.add('is-correct');
+        mascotEl.src = getWorldMascot('cheer');
+        mascotEl.classList.add('is-cheering');
+
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'level-feedback-banner is-correct';
+        feedbackEl.innerHTML = `
+          <span class="fb-seal fb-seal-ok" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.8 4.8L19.5 7.5" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="fb-copy"><strong>${level.word} · ${level.zh}</strong></span>
+        `;
+        nextBtnEl.hidden = false;
+
+        playPaperFlip(true);
+        playClip(CORRECT_AUDIO_SRC);
+        startPictureBookCelebration();
+
+        const completedIdx = levelIdx;
+        correctSpeakTimer = setTimeout(() => {
+          if (activeView === 'quiz' && levelIdx === completedIdx && quizState === 'correct') {
+            const winAudio = level.mathQuiz ? (opt.audio || level.questionAudio) : wordAudioSrc(level.word);
+            playClip(winAudio, card.querySelector('.level-speak-btn'));
+          }
+        }, 2150);
+      } else {
+        quizState = 'wrong';
+        card.classList.remove('is-selected');
+        card.classList.remove('is-wrong');
+        void card.offsetWidth;
+        card.classList.add('is-wrong');
+        mascotEl.src = getWorldMascot('encourage');
+        mascotEl.classList.remove('is-cheering');
+
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'level-feedback-banner is-wrong';
+        feedbackEl.innerHTML = `
+          <span class="fb-seal fb-seal-retry" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="fb-copy"><strong>再试一次吧</strong></span>
+        `;
+        playClip(WRONG_AUDIO_SRC);
+
+        const retryIdx = levelIdx;
+        wrongResetTimer = setTimeout(() => {
+          if (activeView !== 'quiz' || levelIdx !== retryIdx || quizState !== 'wrong') return;
+          card.classList.remove('is-wrong');
+          selectedOptionIdx = null;
+          feedbackEl.hidden = true;
+          feedbackEl.className = 'level-feedback-banner';
+          mascotEl.src = getWorldMascot('wave');
+          quizState = 'answering';
+          armIdleInvite();
+        }, 2250);
+      }
+    }
+
+    function openLevelDetail(wordId, { stage = null, alreadyOpen = false } = {}) {
+      const foundIdx = activeLevels.findIndex((lv) => lv.id === wordId);
+      const safeIdx = foundIdx >= 0 ? foundIdx : 0;
+      if (!isIslandUnlocked(safeIdx)) {
+        triggerLockedHint(safeIdx);
+        return false;
+      }
+      levelIdx = safeIdx;
+      const level = activeLevels[levelIdx];
+
+      document.getElementById('level-chapter-emblem').innerHTML = activeIcons[level.id] || Object.values(activeIcons)[0];
+      document.getElementById('level-chapter-num').textContent = level.num;
+      document.getElementById('level-chapter-word').textContent = level.word;
+      syncStarUI();
+
+      if (!alreadyOpen && activeView !== 'quiz') {
+        openView('quiz', { skipDefaultRender: true });
+      }
+      const initialStage = stage || (level.videoSrc ? 'video' : 'quiz');
+      setLevelStage(initialStage, { playAudio: initialStage === 'quiz' });
+      return true;
+    }
+
+    function openQuizFor(wordId, opts = {}) {
+      return openLevelDetail(wordId, opts);
+    }
+
+    // Video player listeners
+    const startVideoPlayback = () => {
+      if (!levelVideoEl.src) return;
+      videoPlayOverlay.hidden = true;
+      isVideoPlaying = true;
+      syncBgmVolume();
+      levelVideoEl.muted = isMuted;
+      levelVideoEl.play().catch(() => {
+        isVideoPlaying = false;
+        videoPlayOverlay.hidden = false;
+        syncBgmVolume();
+      });
+    };
+    videoPlayOverlay.addEventListener('click', startVideoPlayback);
+    levelVideoEl.addEventListener('click', () => {
+      if (levelStage !== 'video') return;
+      if (levelVideoEl.paused) startVideoPlayback();
+      else {
+        levelVideoEl.pause();
+        isVideoPlaying = false;
+        videoPlayOverlay.hidden = false;
+        syncBgmVolume();
+      }
+    });
+    levelVideoEl.addEventListener('timeupdate', () => {
+      if (levelVideoEl.duration) {
+        videoProgressBar.style.width = `${Math.min(100, (levelVideoEl.currentTime / levelVideoEl.duration) * 100).toFixed(1)}%`;
+      }
+    });
+    levelVideoEl.addEventListener('ended', () => {
+      isVideoPlaying = false;
+      syncBgmVolume();
+      if (activeView === 'quiz' && levelStage === 'video') {
+        setLevelStage('quiz');
+      }
+    });
+    levelVideoEl.addEventListener('error', () => {
+      if (activeView === 'quiz' && levelStage === 'video') {
+        setLevelStage('quiz');
+      }
+    });
+
+    document.getElementById('btn-rewatch').addEventListener('click', () => {
+      playPaperFlip(true);
+      setLevelStage('video');
+    });
+    document.getElementById('btn-listen-question').addEventListener('click', () => {
+      const level = activeLevels[levelIdx];
+      playClip(level.questionAudio, document.getElementById('btn-listen-question'));
+    });
+    submitBtnEl.addEventListener('click', submitAnswer);
+    nextBtnEl.addEventListener('click', () => {
+      const nextIdx = (levelIdx + 1) % activeLevels.length;
+      api.sailTo(nextIdx);
+      playPaperFlip(true);
+      // Natural progression: open the next level's video lesson first when it has a video
+      openLevelDetail(activeLevels[nextIdx].id, { alreadyOpen: true });
+    });
+    window.addEventListener('resize', () => {
+      if (celebrationActive) resizeCelebrationCanvas();
+    });
+
+    // Passport sticker clicks pronounce words
+    document.querySelectorAll('.stamp-slot[data-word-audio]').forEach((slot) => {
+      slot.addEventListener('click', () => playClip(slot.dataset.wordAudio));
+    });
+
+    // ================= HUD & Mood Controls =================
+    document.querySelectorAll('.mood-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentMood = btn.dataset.mood;
+        document.body.dataset.mood = currentMood;
+        api.setMood(currentMood);
+      });
+    });
+
+    document.getElementById('btn-fold').addEventListener('click', () => {
+      api.toggleFoldAll();
+    });
+
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      isMuted = !isMuted;
+      document.getElementById('btn-mute').classList.toggle('is-muted', isMuted);
+      api.setMuted(isMuted);
+      uiSfx.muted = isMuted;
+      if (levelVideoEl) levelVideoEl.muted = isMuted;
+      if (isMuted) {
+        if (activeAudio) activeAudio.pause();
+        isSpeechPlaying = false;
+        mapBgm.pause();
+        seagullAudio.pause();
+        seagullAudio.currentTime = 0;
+        stopRareAmbient();
+      } else {
+        ensureAmbientAudioStarted();
+      }
+    });
+
+    document.getElementById('ed-toggle-btn').addEventListener('click', () => {
+      document.getElementById('edition-bar').classList.toggle('is-expanded');
+    });
+
+    // Attempt ambient BGM start immediately & unlock cleanly on first user gesture
+    ensureAmbientAudioStarted();
+    const handleFirstGestureUnlock = () => {
+      if (isMuted || document.hidden) return;
+      const wasPaused = mapBgm.paused;
+      audioUnlocked = true;
+      try {
+        uiSfx.unlock();
+        if (doveAudioCtx && doveAudioCtx.state === 'suspended') doveAudioCtx.resume().catch(() => {});
+      } catch (_) {}
+      ensureAmbientAudioStarted();
+      if (currentWorldId === 'ocean' && wasPaused && seagullPlayCount === 0 && api.getSeagullSnapshots().some((f) => f.active && f.progress < 0.8)) {
+        playSeagullCall(true);
+      } else if (currentWorldId === 'desert' && wasPaused && lastDesertDoveCooAt === 0 && api.getSeagullSnapshots().some((f) => f.active && f.progress < 0.8)) {
+        playDesertDoveCoo(true);
+      } else if (currentWorldId === 'math' && wasPaused && lastMathCraneChimeAt === 0 && api.getSeagullSnapshots().some((f) => f.active && f.progress < 0.8)) {
+        playMathCraneChime(true);
+      }
+    };
+    window.addEventListener('pointerdown', handleFirstGestureUnlock, { capture: true });
+    window.addEventListener('keydown', handleFirstGestureUnlock, { capture: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        mapBgm.pause();
+        seagullAudio.pause();
+        stopRareAmbient();
+      } else if (!isMuted) {
+        ensureAmbientAudioStarted();
+      }
+    });
+
+    const findOptionCard = (wordId) => {
+      const raw = String(wordId || '').toLowerCase();
+      const slug = wordAudioSlug(wordId);
+      return [...document.querySelectorAll('#quiz-grid .level-option-card')].find(
+        (el) => el.dataset.cardId === raw || wordAudioSlug(el.dataset.cardId) === slug
+      ) || null;
+    };
+
+    window.__PAPERCRAFT_MAP__ = api;
+    window.__PAPERCRAFT_UI__ = {
+      openView,
+      getActiveView: () => activeView,
+      getWorldId: () => currentWorldId,
+      switchWorld: (wId) => loadWorld(wId),
+      openQuizFor,
+      openLevelDetail,
+      setLevelStage,
+      selectOption: (wordId) => {
+        const el = findOptionCard(wordId);
+        if (el) selectOption(Number(el.dataset.optionIndex));
+      },
+      submitAnswer,
+      answerQuiz: (id) => {
+        const el = findOptionCard(id);
+        if (el) {
+          selectOption(Number(el.dataset.optionIndex));
+          submitAnswer();
+        }
+      },
+      getLevelState: () => ({
+        levelId: activeLevels[levelIdx]?.id,
+        levelStage,
+        quizState,
+        selectedOptionIdx,
+        optionWords: roundOptions.map((o) => o.word),
+        celebrationActive,
+      }),
+      triggerCelebration: () => startPictureBookCelebration(),
+      isCelebrationActive: () => celebrationActive,
+      getStarCount: () => starCount,
+      getProgress: () => ({
+        completedIds: [...completedIds],
+        maxUnlockedIdx,
+        selectedIdx: api.getState().selectedIdx,
+        selectedUnlocked: isIslandUnlocked(api.getState().selectedIdx),
+      }),
+      resetProgress: () => {
+        completedIds.clear();
+        maxUnlockedIdx = 0;
+        starCount = 0;
+        try { localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+        api.sailTo(0, { source: 'api' });
+        syncProgressionUI(api.getState());
+      },
+      getAudioState: () => ({
+        muted: isMuted,
+        audioUnlocked,
+        bgmSrc: mapBgm.src,
+        bgmLoop: mapBgm.loop,
+        bgmPaused: mapBgm.paused,
+        bgmVolume: Number(mapBgm.volume.toFixed(3)),
+        seagullSrc: seagullAudio.src,
+        seagullVolume: seagullAudio.volume,
+        seagullPlayCount,
+        rareAmbientSrc: rareAmbientAudio.src,
+        isVideoPlaying,
+      }),
+      getSeagulls: () => api.getSeagullSnapshots(),
+      triggerSeagull: (kind = 'solo', initialProgress = 0.28) => api.triggerSeagull(kind, initialProgress),
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "apiBase": "",
+  "displayName": "少儿启蒙",
+  "allowLocalMockLogin": true,
+  "bundleNote": "Content TestFlight may leave apiBase empty and allow explicit local mock login without VIP unlock. For login/cloud sync only: set production HTTPS origin (no trailing slash).",
+  "iapProductIds": {
+    "mapVip": "baby_island_map_vip_001"
+  }
+}

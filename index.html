@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#7DC395">
+    <meta name="description" content="少儿启蒙：面向 3-6 岁孩子的启蒙闯关 H5">
+    <meta name="application-name" content="少儿启蒙">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="少儿启蒙">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="app-marker" content="VIDEO_LEVEL_APP_READY">
+    <title>少儿启蒙</title>
+    <link rel="manifest" href="manifest.webmanifest?v=20260717-app-shell-v1">
+    <link rel="icon" href="assets/icons/app-icon.svg?v=20260717-app-shell-v1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/app-icon.svg?v=20260717-app-shell-v1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260807-math-take-pool-no-blob-v1">
+    <link rel="stylesheet" href="assets/brand/splash/splash.css?v=20260801-desert-decor-v13c">
+    <script src="assets/audio/words/word-audio-manifest.js?v=20260801-desert-natural-dialogue-v1"></script>
+    <script src="assets/vendor/lottie.min.js"></script>
+    <script src="assets/lottie/hand-tap-data.js?v=20260718-hand-user-edit"></script>
+    <script src="assets/lottie/correct-celebration-data.js?v=20260718-correct-lottie-v1"></script>
+    <script src="auth/apiClient.js?v=20260807-backend-fix-v1" defer></script>
+    <script src="script.js?v=20260807-math-take-pool-no-blob-v1" defer></script>
+  </head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <!-- 启动页：Animal-Island #7DC395 + home_bg 叶子纹理 + 图标 + 奶油3D跳过 -->
+    <div id="app-splash" class="app-splash" role="dialog" aria-modal="true" aria-label="启动画面">
+      <div class="app-splash-stage">
+        <img
+          src="assets/brand/splash-logo.png"
+          alt="少儿启蒙"
+          class="app-splash-logo"
+          decoding="sync"
+        >
+      </div>
+      <button id="splash-skip-btn" class="splash-skip" type="button">跳过直接进入</button>
+    </div>
+
+    <div class="network-banner" data-network-status role="status" aria-live="polite" hidden></div>
+    <div class="app-toast" data-app-toast role="status" aria-live="polite" hidden></div>
+
+    <div class="app-shell">
+      <main id="main-content" tabindex="-1"></main>
+    </div>
+
+    <audio id="map-music" src="assets/audio/map-bgm.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+    <nav class="bottom-tabs" aria-label="主要导航">
+      <button class="tab-button" type="button" data-tab="map">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 20V4.5"/>
+            <path d="M7 5.2h8.2l-1.7 2.9 1.7 2.9H7"/>
+            <path d="M4.5 20h15"/>
+          </svg>
+        </span>
+        <span class="tab-label">闯关</span>
+      </button>
+      <button class="tab-button" type="button" data-tab="ranking">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 19v-6.2h3.8V19"/>
+            <path d="M10.1 19V7.5h3.8V19"/>
+            <path d="M15.2 19v-4.4H19V19"/>
+            <path d="M3.8 19.7h16.4"/>
+          </svg>
+        </span>
+        <span class="tab-label">排行榜</span>
+      </button>
+      <button class="tab-button" type="button" data-tab="mine">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.2"/>
+            <path d="M5.5 18.7c.85-3.05 3.15-4.55 6.5-4.55s5.65 1.5 6.5 4.55"/>
+          </svg>
+        </span>
+        <span class="tab-label">我的</span>
+      </button>
+    </nav>
+
+    <noscript>请开启 JavaScript 体验少儿启蒙。</noscript>
+  </body>
+</html>

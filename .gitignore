@@ -1,0 +1,183 @@
+# ─── Dependencies ──────────────────────────────────
+node_modules/
+*/node_modules/
+
+# ─── Environment / Secrets ─────────────────────────
+.env
+.env.*
+!.env.example
+.secrets/
+*.p8
+AuthKey_*.p8
+*.p12
+*.cer
+*.mobileprovision
+
+# ─── Runtime data (generated JSON) ──────────────────
+# Local user/session fixtures (never commit real user PII dumps)
+data/*.json
+!data/.gitkeep
+# Course catalog + workbench map are product artifacts (allowlist)
+!data/content-catalog.json
+!data/workbench-level-video-map.json
+!data/README.md
+
+# ─── Build output ─────────────────────────────────
+dist/
+build/
+.out/
+
+# ─── Temporary files ───────────────────────────────
+*.tmp
+*.temp
+*.log
+*.lock
+!package-lock.json
+!**/package-lock.json
+
+# ─── Local tooling venvs ──────────────────────────
+.venv-rembg/
+.venv*/
+
+# ─── OS files ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Editor directories ────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── MSW service worker cache ─────────────────────
+.msw/
+
+# ─── Alma metadata & snapshots ────────────────────
+.alma/
+.alma-snapshots/
+
+# ─── LibTV metadata ────────────────────────────────
+.libtv/
+
+# ─── Screenshots (verification artifacts) ──────────
+*.png
+!assets/brand/splash-logo.png
+!assets/egypt-map/background/egypt-desert-infinite-clean-bg-dreamina-v2.png
+!assets/egypt-map/cutouts/characters/runtime/camel-walk-frame96-idle-v6.png
+!ios/**/*.png
+!assets/**/*.webp
+assets/assets/
+assets/**/__pycache__/
+assets/**/raw-v*/
+assets/**/qa-sheets/
+assets/egypt-map/cutouts/buildings/*.py
+assets/egypt-map/cutouts/decor/*.py
+assets/egypt-map/cutouts/decor/*.json
+assets/egypt-map/cutouts/decor/runtime-v2-bak*/
+assets/egypt-map/cutouts/decor/runtime-v2-pre-strip/
+assets/egypt-map/cutouts/characters/libtv/camel-idle-alpha-v[7-9].*
+assets/egypt-map/cutouts/characters/libtv/camel-idle-loop-magenta-v[7-9].mp4
+assets/egypt-map/cutouts/characters/libtv/camel-idle-sway-v6.*
+assets/audio/voice-trials/
+*.jpg
+*.jpeg
+# Allow runtime jpg/jpeg in assets (none currently needed)
+
+# ─── PinchTab / browser test artifacts ─────────────
+pinchtab-*
+
+# ─── Preview/standalone HTML test pages ─────────────
+voice-trials-*.html
+__desert_decor_qa.html
+preview-word-audio.png
+mobile-state-check.png
+_verify_button.mjs
+tools/_verify-*.mjs
+
+# ─── Generated source assets (intermediate AI output, not runtime) ──
+assets/generated/
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
+
+# Local tool/runtime workdirs
+.codegraph/
+.hermes/
+.reasonix/
+.workbuddy/
+
+# ─── iOS local signing (never commit real Team ID if filled) ──
+# Keep Team.xcconfig.example tracked; real Team.xcconfig is local only.
+ios/Config/Team.xcconfig
+ios/build/
+ios/**/*.xcuserstate
+ios/**/xcuserdata/
+*.xcarchive
+*.ipa
+DerivedData/
+
+# ─── Backup / intermediate media (not runtime) ──
+**/*.before-*
+**/*-before-*
+assets/video/free-levels/*.before*
+assets/video/free-levels/*.bak
+assets/video/free-levels/*.before-workbench*
+assets/video/desert-levels/*.before*
+assets/video/desert-levels/*.bak
+assets/video/free-levels-libtv-downloads/
+assets/video/free-levels-libtv-preview/
+assets/video/paid-levels/
+assets/video/math-story/*
+!assets/video/math-story/
+!assets/video/math-story/*.mp4
+!assets/video/math-story/math-story-video-manifest.json
+assets/xhs-templates/
+assets/math-map/quiz/_gen/
+assets/math-map/quiz/wood-digits/_dreamina-raw/
+assets/math-map/quiz/wood-digits/_cut/
+assets/math-map/quiz/wood-digits/_picked/
+assets/math-map/quiz/wood-digits/_prompts/
+assets/math-map/quiz/wood-digits/_preview*
+assets/math-map/quiz/wood-digits/_qa*
+assets/math-map/quiz/wood-digits/*-v[1-6].webp
+assets/math-map/props/_gen*/
+assets/audio/math-story-theme/*
+!assets/audio/math-story-theme/
+!assets/audio/math-story-theme/*.mp3
+!assets/audio/math-story-theme/math-story-theme-manifest.json
+docs/curriculum/table-tricks-s1/
+output/
+screenshots/
+# local pack smoke dirs
+/tmp/
+kids-www-*/
+
+# ─── Large optional local only (RDS backup / workbench pointers stay out) ──
+backend/data/
+*.sql.gz
+
+# ─── Local-only: 安安安全意识地图（暂不推远程）──
+assets/safety-map/
+safety-curriculum.js
+docs/curriculum/safety-map*
+docs/curriculum/team-drafts/*safety*
+docs/安全地图*
+docs/plans/*safety*
+docs/prototypes/safety*
+tools/*safety*
+tools/gen-safety*
+tools/cut-safety*
+tools/stitch-safety*
+__safety_*

@@ -1,0 +1,13 @@
+{
+  "latestVersion": "1.0.1",
+  "minSupportedVersion": "1.0.0",
+  "title": "发现新版本",
+  "message": "为了让视频、语音和会员体验更稳定，请前往 App Store 更新少儿启蒙。",
+  "releaseNotes": [
+    "优化视频播放稳定性",
+    "改进题目语音播放",
+    "完善会员与本地图权益提示"
+  ],
+  "storeName": "App Store",
+  "updateUrl": "https://apps.apple.com/cn/search?term=%E5%B0%91%E5%84%BF%E5%90%AF%E8%92%99"
+}
